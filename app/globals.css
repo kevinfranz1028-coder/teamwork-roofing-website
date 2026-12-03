@@ -53,4 +53,16 @@
     @apply text-xl md:text-2xl font-semibold leading-tight;
     font-family: 'Oswald', Arial, Helvetica, sans-serif;
   }
+
+  /* Google Maps text attribution. Keep the words "Google Maps" unmodified. */
+  .gmp-attribution {
+    font-family: 'Open Sans', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.25;
+    letter-spacing: normal;
+    white-space: nowrap;
+    color: #5e5e5e;
+  }
 }
