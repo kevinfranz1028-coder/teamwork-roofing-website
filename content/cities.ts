@@ -85,7 +85,7 @@ export const cities: Record<string, CityData> = {
       {
         q: 'Do you offer emergency roof leak help in Leawood?',
         a: 'Yes. If you have an active leak, call or text us right now. We will help you take the next best step and schedule an urgent inspection.',
-        link: { text: 'emergency roof leak help', href: '/leawood-ks/emergency-roof-repair/' }
+        link: { text: 'emergency roof leak help', href: '/services/roof-repair/' }
       },
       {
         q: 'Are you licensed and insured in Kansas?',
@@ -156,7 +156,7 @@ export const cities: Record<string, CityData> = {
       {
         q: 'Do you offer emergency roof leak help in Lenexa?',
         a: 'Yes. If you have an active leak, call or text us right now. We will help you take the next best step and schedule an urgent inspection.',
-        link: { text: 'emergency roof leak help', href: '/lenexa-ks/emergency-roof-repair/' }
+        link: { text: 'emergency roof leak help', href: '/services/roof-repair/' }
       },
       {
         q: 'Are you licensed and insured in Kansas?',

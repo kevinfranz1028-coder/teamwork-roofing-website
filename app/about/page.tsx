@@ -1,5 +1,6 @@
 import { FiShield, FiClock, FiCheckCircle, FiCamera, FiDollarSign, FiUsers } from 'react-icons/fi'
 import CTABand from '@/components/CTABand'
+import { RouteSchema } from '@/components/SeoBlocks'
 import { withCanonical } from '@/lib/seo'
 
 export const metadata = withCanonical('/about/', {
@@ -10,6 +11,7 @@ export const metadata = withCanonical('/about/', {
 export default function AboutPage() {
   return (
     <>
+      <RouteSchema crumbs={[{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }]} />
       <section className="section-padding bg-light-bg">
         <div className="container-custom">
           <div className="max-w-3xl mx-auto text-center mb-16">

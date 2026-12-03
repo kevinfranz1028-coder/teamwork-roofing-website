@@ -3,6 +3,7 @@ import { FiCheckCircle } from 'react-icons/fi'
 import PromiseStrip from '@/components/PromiseStrip'
 import CTABand from '@/components/CTABand'
 import BrandsWeInstall from '@/components/BrandsWeInstall'
+import { RouteSchema } from '@/components/SeoBlocks'
 import { withCanonical } from '@/lib/seo'
 
 export const metadata = withCanonical('/services/gutters/', {
@@ -13,6 +14,11 @@ export const metadata = withCanonical('/services/gutters/', {
 export default function GuttersPage() {
   return (
     <>
+      <RouteSchema
+        crumbs={[{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: 'Gutters', path: '/services/gutters/' }]}
+        serviceType="Gutter installation and repair"
+        pagePath="/services/gutters/"
+      />
       <section className="section-padding bg-light-bg">
         <div className="container-custom">
           <div className="max-w-3xl">

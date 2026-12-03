@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { FiFacebook, FiInstagram, FiLinkedin } from 'react-icons/fi'
+import { SERVED_CITIES } from '@/lib/service-area'
+import { PHONE_DISPLAY, PHONE_TEL, REVIEW_URL } from '@/lib/schema'
 
 export default function Footer() {
   return (
@@ -26,8 +28,14 @@ export default function Footer() {
               <p>Suite 150-J</p>
               <p>Overland Park, KS 66210</p>
               <p>
-                <a href="tel:9132779925" className="hover:text-teamwork-green transition-colors">
-                  913-277-9925
+                <a href={PHONE_TEL} className="hover:text-teamwork-green transition-colors">
+                  {PHONE_DISPLAY}
+                </a>
+              </p>
+              <p className="text-sm">Kansas licensed roofing contractor, license #26-004886</p>
+              <p>
+                <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer" className="hover:text-teamwork-green transition-colors">
+                  Leave us a Google review
                 </a>
               </p>
             </div>
@@ -142,23 +150,19 @@ export default function Footer() {
 
           {/* Service Areas */}
           <div>
-            <h4 className="font-semibold mb-4">Service Areas</h4>
+            <h4 className="font-semibold mb-4">Areas we serve</h4>
             <ul className="space-y-2">
-              <li>
-                <Link href="/overland-park-ks/" className="text-text-secondary hover:text-teamwork-green transition-colors">
-                  Overland Park
-                </Link>
-              </li>
-              <li>
-                <Link href="/leawood-ks/" className="text-text-secondary hover:text-teamwork-green transition-colors">
-                  Leawood
-                </Link>
-              </li>
-              <li>
-                <Link href="/lenexa-ks/" className="text-text-secondary hover:text-teamwork-green transition-colors">
-                  Lenexa
-                </Link>
-              </li>
+              {SERVED_CITIES.map((city) => (
+                <li key={city.name}>
+                  {city.href ? (
+                    <Link href={city.href} className="text-text-secondary hover:text-teamwork-green transition-colors">
+                      {city.name}
+                    </Link>
+                  ) : (
+                    <span className="text-text-secondary">{city.name}</span>
+                  )}
+                </li>
+              ))}
               <li className="mt-3">
                 <Link href="/service-areas/" className="text-teamwork-green hover:text-teamwork-green-dark transition-colors font-medium">
                   View All Areas →

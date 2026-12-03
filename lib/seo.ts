@@ -15,13 +15,41 @@ export function canonicalUrl(path: string): string {
   return `${SITE_ORIGIN}${withTrailingSlash}`
 }
 
-/** Page metadata plus a self-referencing canonical on the bare https host. */
+export const OG_IMAGE_PATH = '/og/teamwork-roofing-og.jpg'
+
+const ogImage = {
+  url: OG_IMAGE_PATH,
+  width: 1200,
+  height: 630,
+  alt: 'Completed asphalt shingle roof in Kansas City, KS',
+}
+
+/** Page metadata, a self-referencing canonical, and a social preview image. */
 export function withCanonical(path: string, metadata: Metadata = {}): Metadata {
+  const canonical = canonicalUrl(path)
+  const title = typeof metadata.title === 'string' ? metadata.title : undefined
+  const description = typeof metadata.description === 'string' ? metadata.description : undefined
+
   return {
     ...metadata,
     alternates: {
       ...metadata.alternates,
-      canonical: canonicalUrl(path),
+      canonical,
+    },
+    openGraph: {
+      type: 'website',
+      siteName: 'Teamwork Roofing Services LLC',
+      locale: 'en_US',
+      url: canonical,
+      ...(title ? { title } : {}),
+      ...(description ? { description } : {}),
+      images: [ogImage],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      ...(title ? { title } : {}),
+      ...(description ? { description } : {}),
+      images: [OG_IMAGE_PATH],
     },
   }
 }

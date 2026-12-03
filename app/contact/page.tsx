@@ -3,6 +3,8 @@
 import { FiPhone, FiMail, FiMapPin, FiCheckCircle } from 'react-icons/fi'
 import PromiseStrip from '@/components/PromiseStrip'
 import ContactForm from '@/components/forms/ContactForm'
+import GoogleReviews from '@/components/GoogleReviews'
+import { MAPS_URL, PHONE_DISPLAY, PHONE_TEL } from '@/lib/schema'
 
 export default function ContactPage() {
 
@@ -24,7 +26,7 @@ export default function ContactPage() {
                 <h3 className="heading-4 mb-6">Fastest Response</h3>
                 <div className="space-y-4">
                   <a
-                    href="tel:9132779925"
+                    href={PHONE_TEL}
                     className="flex items-center space-x-4 p-4 bg-white/10 rounded-lg hover:bg-white/20 transition-colors"
                   >
                     <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center">
@@ -32,12 +34,12 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="font-semibold">Call Us</p>
-                      <p className="text-green-100">913-277-9925</p>
+                      <p className="text-green-100">{PHONE_DISPLAY}</p>
                     </div>
                   </a>
 
                   <a
-                    href="sms:9132779925"
+                    href="sms:+19132779925"
                     className="flex items-center space-x-4 p-4 bg-white/10 rounded-lg hover:bg-white/20 transition-colors"
                   >
                     <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center">
@@ -45,7 +47,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="font-semibold">Text Us</p>
-                      <p className="text-green-100">913-277-9925</p>
+                      <p className="text-green-100">{PHONE_DISPLAY}</p>
                     </div>
                   </a>
                 </div>
@@ -59,6 +61,11 @@ export default function ContactPage() {
                     <p>8595 College Blvd</p>
                     <p>Suite 150-J</p>
                     <p>Overland Park, KS 66210</p>
+                    <p className="mt-3">
+                      <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="text-teamwork-green hover:underline">
+                        Map and directions
+                      </a>
+                    </p>
                   </div>
                 </div>
               </div>
@@ -101,6 +108,7 @@ export default function ContactPage() {
         </div>
       </section>
 
+      <GoogleReviews compact showIntro={false} heading="Google reviews" max={5} />
       <PromiseStrip />
     </>
   )

@@ -50,11 +50,14 @@ export default function ResponsiveImage({ src, alt, className = '', priority = f
       />
       {/* Ultimate fallback */}
       <img
-        src={src}
+        src={`${basePath}-640w.webp`}
         alt={alt}
+        width={640}
+        height={480}
         className={`w-full h-full object-cover ${className}`}
         style={{ position: 'absolute', inset: 0 }}
         loading={priority ? 'eager' : 'lazy'}
+        decoding="async"
       />
     </picture>
   )

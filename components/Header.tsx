@@ -90,6 +90,22 @@ export default function Header() {
               )}
             </div>
 
+            <Link href="/storm/" className="px-3 py-2 text-text-secondary hover:text-teamwork-green transition-colors font-medium rounded-lg hover:bg-gray-50">
+              Storm Damage
+            </Link>
+            <div className="relative group">
+              <Link href="/service-areas/" className="flex items-center space-x-1 px-3 py-2 text-text-secondary hover:text-teamwork-green transition-colors font-medium rounded-lg hover:bg-gray-50">
+                <span>Service Areas</span>
+                <FiChevronDown className="w-4 h-4" />
+              </Link>
+              <div className="absolute top-full left-0 hidden group-hover:block mt-2 w-56 bg-white border border-gray-200 rounded-xl shadow-2xl py-2">
+                <Link href="/overland-park-ks/" className="block px-4 py-2 text-text-secondary hover:text-teamwork-green hover:bg-green-50">Overland Park</Link>
+                <Link href="/olathe-ks/" className="block px-4 py-2 text-text-secondary hover:text-teamwork-green hover:bg-green-50">Olathe</Link>
+                <Link href="/lenexa-ks/" className="block px-4 py-2 text-text-secondary hover:text-teamwork-green hover:bg-green-50">Lenexa</Link>
+                <Link href="/leawood-ks/" className="block px-4 py-2 text-text-secondary hover:text-teamwork-green hover:bg-green-50">Leawood</Link>
+                <Link href="/service-areas/" className="block px-4 py-2 text-teamwork-green hover:bg-green-50">All service areas</Link>
+              </div>
+            </div>
             <Link href="/financing/" className="px-3 py-2 text-text-secondary hover:text-teamwork-green transition-colors font-medium rounded-lg hover:bg-gray-50">
               Financing
             </Link>
@@ -113,7 +129,7 @@ export default function Header() {
           {/* Desktop CTAs */}
           <div className="hidden lg:flex items-center gap-3">
             <a
-              href="tel:9132779925"
+              href="tel:+19132779925"
               className="flex items-center gap-2 px-4 py-2.5 text-teamwork-green hover:bg-green-50 rounded-lg transition-all font-semibold group"
             >
               <div className="w-9 h-9 rounded-lg bg-teamwork-green/10 flex items-center justify-center group-hover:bg-teamwork-green/20 transition-colors">
@@ -163,6 +179,24 @@ export default function Header() {
               <Link href="/storm/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors pl-8">
                 Storm Damage
               </Link>
+              <Link href="/storm/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors font-medium">
+                Storm Damage
+              </Link>
+              <Link href="/service-areas/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors font-medium">
+                Service Areas
+              </Link>
+              <Link href="/overland-park-ks/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors pl-8">
+                Overland Park
+              </Link>
+              <Link href="/olathe-ks/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors pl-8">
+                Olathe
+              </Link>
+              <Link href="/lenexa-ks/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors pl-8">
+                Lenexa
+              </Link>
+              <Link href="/leawood-ks/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors pl-8">
+                Leawood
+              </Link>
               <Link href="/financing/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors font-medium">
                 Financing
               </Link>
@@ -188,7 +222,7 @@ export default function Header() {
               {/* Mobile CTAs */}
               <div className="pt-4 px-4 space-y-3 border-t border-gray-200 mt-4">
                 <a
-                  href="tel:9132779925"
+                  href="tel:+19132779925"
                   className="flex items-center justify-center gap-2 px-6 py-3 bg-gray-100 text-teamwork-green rounded-lg font-semibold hover:bg-gray-200 transition-colors"
                 >
                   <FiPhone className="w-4 h-4" />

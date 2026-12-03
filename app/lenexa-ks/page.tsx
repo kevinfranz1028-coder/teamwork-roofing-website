@@ -5,6 +5,7 @@ import CTABand from '@/components/CTABand'
 import NeighborhoodsSection from '@/components/NeighborhoodsSection'
 import TrustBlock from '@/components/TrustBlock'
 import { cities } from '@/content/cities'
+import { RouteSchema } from '@/components/SeoBlocks'
 import { withCanonical } from '@/lib/seo'
 
 export const metadata = withCanonical('/lenexa-ks/', {
@@ -16,8 +17,8 @@ const cityData = cities['lenexa-ks']
 
 export default function LenexaPage() {
   const services = [
-    { icon: FiTool, title: 'Roof Repair', href: '/lenexa-ks/roof-repair/' },
-    { icon: FiHome, title: 'Roof Replacement', href: '/lenexa-ks/roof-replacement/' },
+    { icon: FiTool, title: 'Roof Repair', href: '/services/roof-repair/' },
+    { icon: FiHome, title: 'Roof Replacement', href: '/services/roof-replacement/' },
     { icon: FiCloudRain, title: 'Storm Damage', href: '/storm/' },
     { icon: FiDroplet, title: 'Gutters', href: '/services/gutters/' },
     { icon: FiLayers, title: 'Siding', href: '/services/siding/' },
@@ -34,6 +35,16 @@ export default function LenexaPage() {
 
   return (
     <>
+      <RouteSchema
+        crumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Service Areas', path: '/service-areas/' },
+          { name: 'Lenexa', path: '/lenexa-ks/' },
+        ]}
+        faqs={cityData.faqs.map(({ q, a }) => ({ q, a }))}
+        cityName="Lenexa"
+        pagePath="/lenexa-ks/"
+      />
       {/* Hero */}
       <section className="section-padding bg-light-bg">
         <div className="container-custom">

@@ -24,7 +24,13 @@ export interface PublicReviews {
 interface GoogleReviewsProps {
   fallback?: ReactNode
   showIntro?: boolean
+  heading?: string
+  max?: number
+  compact?: boolean
 }
+
+const REVIEW_LINK = 'https://g.page/r/CVVPS85R7u0JEBM/review'
+const MAPS_LINK = 'https://www.google.com/maps/place/?q=place_id:ChIJR88Y8fLrwIcRVU9LzlHu7Qk'
 
 function isPublicReviews(value: unknown): value is PublicReviews {
   if (!value || typeof value !== 'object') return false
@@ -140,68 +146,89 @@ function ReviewCard({ review }: { review: PublicReview }) {
   )
 }
 
-function ReviewsSection({ data, showIntro }: { data: PublicReviews; showIntro: boolean }) {
-  const countLabel = typeof data.totalCount === 'number'
-    ? `${data.totalCount.toLocaleString('en-US')} reviews`
-    : null
+function ReviewLinks({ mapsUrl, compact }: { mapsUrl: string; compact: boolean }) {
+  return (
+    <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-stretch sm:items-center">
+      {compact ? null : (
+        <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center justify-center w-full sm:w-auto text-center">
+          See all reviews on Google
+        </a>
+      )}
+      <a href={REVIEW_LINK} target="_blank" rel="noopener noreferrer" className="btn-secondary inline-flex items-center justify-center w-full sm:w-auto text-center">
+        Leave us a Google review
+      </a>
+    </div>
+  )
+}
+
+function ReviewsSection({
+  data,
+  heading,
+  max,
+  compact,
+}: {
+  data: PublicReviews | null
+  heading?: string
+  max: number
+  compact: boolean
+}) {
+  const showRating = Boolean(
+    data &&
+    typeof data.rating === 'number' &&
+    typeof data.totalCount === 'number' &&
+    data.totalCount >= 5
+  )
+  const reviews = !compact && data ? data.reviews.slice(0, max) : []
+  const mapsUrl = data?.mapsUrl || MAPS_LINK
 
   return (
-    <section className="section-padding bg-white scroll-mt-24" aria-label="Customer reviews from Google Maps">
+    <section className="section-padding bg-white scroll-mt-24" aria-label="Customer reviews from Google">
       <div className="container-custom">
-        {showIntro ? (
-          <div className="max-w-3xl mx-auto text-center mb-10">
-            <h2 className="heading-2 mb-4">Customer Reviews</h2>
-            <p className="text-lg text-text-secondary">
-              Recent reviews from Kansas City Metro homeowners
+        {heading ? (
+          <h2 className="heading-2 mb-8 text-center">{heading}</h2>
+        ) : null}
+
+        {showRating && data && typeof data.rating === 'number' ? (
+          <div className="flex flex-col items-center gap-3 mb-10">
+            <p className="text-5xl font-bold text-teamwork-green leading-none" style={{ fontFamily: 'Oswald, Arial, Helvetica, sans-serif' }}>
+              {data.rating.toFixed(1)}
             </p>
+            <Stars rating={data.rating} />
+            <p className="text-text-secondary">{data.totalCount?.toLocaleString('en-US')} reviews</p>
           </div>
         ) : null}
 
-        <div className="flex flex-col items-center gap-3 mb-10">
-          {typeof data.rating === 'number' ? (
-            <>
-              <p className="text-5xl font-bold text-teamwork-green leading-none" style={{ fontFamily: 'Oswald, Arial, Helvetica, sans-serif' }}>
-                {data.rating.toFixed(1)}
-              </p>
-              <Stars rating={data.rating} />
-            </>
-          ) : null}
-          {countLabel ? <p className="text-text-secondary">{countLabel}</p> : null}
-          <p className="gmp-attribution" translate="no">Google Maps</p>
-        </div>
+        <p className="text-center text-sm text-text-secondary mb-8" translate="no">Reviews from Google</p>
 
-        {data.reviews.length > 0 ? (
+        {reviews.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {data.reviews.map((review, index) => (
+            {reviews.map((review, index) => (
               <ReviewCard key={`${review.authorName}-${review.relativeTime}-${index}`} review={review} />
             ))}
           </div>
         ) : null}
 
-        <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-stretch sm:items-center">
-          {data.mapsUrl ? (
-            <a href={data.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center justify-center w-full sm:w-auto text-center">
-              Read all reviews on Google
-            </a>
-          ) : null}
-          {data.writeReviewUrl ? (
-            <a href={data.writeReviewUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary inline-flex items-center justify-center w-full sm:w-auto text-center">
-              Leave us a review
-            </a>
-          ) : null}
-        </div>
+        <ReviewLinks mapsUrl={mapsUrl} compact={compact} />
       </div>
     </section>
   )
 }
 
 /**
- * Live Google reviews. When the function has no credentials or Google is
- * unavailable, render `fallback` (the page's existing static testimonials)
- * and leave the rest of the page in place.
+ * Live Google reviews from the cached Places function.
+ * The rating line renders only when Google reports 5 or more reviews.
+ * If the function is unavailable, the cards stay hidden and the review link remains.
+ * Review text is never hardcoded. No AggregateRating schema is emitted.
  */
-export default function GoogleReviews({ fallback = null, showIntro = true }: GoogleReviewsProps) {
+export default function GoogleReviews({
+  fallback = null,
+  showIntro = true,
+  heading,
+  max = 5,
+  compact = false,
+}: GoogleReviewsProps) {
   const [data, setData] = useState<PublicReviews | null>(null)
+  const visibleHeading = heading ?? (showIntro ? 'What homeowners say on Google' : undefined)
 
   useEffect(() => {
     let cancelled = false
@@ -213,7 +240,7 @@ export default function GoogleReviews({ fallback = null, showIntro = true }: Goo
         const body: unknown = await response.json()
         if (!cancelled && isPublicReviews(body)) setData(body)
       } catch {
-        // Keep the existing page content. Do not log to the visitor console.
+        // Keep the review link. Do not log to the visitor console.
       }
     }
 
@@ -223,6 +250,10 @@ export default function GoogleReviews({ fallback = null, showIntro = true }: Goo
     }
   }, [])
 
-  if (!data) return <>{fallback}</>
-  return <ReviewsSection data={data} showIntro={showIntro} />
+  return (
+    <>
+      {fallback}
+      <ReviewsSection data={data} heading={visibleHeading} max={max} compact={compact} />
+    </>
+  )
 }

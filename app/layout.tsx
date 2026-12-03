@@ -23,6 +23,16 @@ export const metadata: Metadata = {
     siteName: 'Teamwork Roofing Services LLC',
     locale: 'en_US',
     type: 'website',
+    images: [{
+      url: '/og/teamwork-roofing-og.jpg',
+      width: 1200,
+      height: 630,
+      alt: 'Completed asphalt shingle roof in Kansas City, KS',
+    }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/og/teamwork-roofing-og.jpg'],
   },
 }
 

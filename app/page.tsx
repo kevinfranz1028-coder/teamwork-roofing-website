@@ -11,7 +11,10 @@ import GoogleReviews from '@/components/GoogleReviews'
 
 import { withCanonical } from '@/lib/seo'
 
-export const metadata = withCanonical('/')
+export const metadata = withCanonical('/', {
+  title: 'Teamwork Roofing | Kansas City Roofing, Gutters & Siding',
+  description: 'Overland Park roofing company serving the Kansas City metro. Roof replacement, repair, hail inspections, gutters, and siding. Lifetime workmanship warranty.',
+})
 
 export default function Home() {
   const services = [
@@ -20,7 +23,7 @@ export default function Home() {
       title: 'Roof Replacement',
       shortDesc: 'Complete systems',
       frontDesc: 'Premium roof systems with expert installation',
-      backDesc: 'Full tear-off and replacement with manufacturer-grade materials. GAF, CertainTeed, Owens Corning, and more. Lifetime warranties available.',
+      backDesc: 'Full tear-off and replacement with manufacturer-grade materials. GAF, CertainTeed, Owens Corning, and more. Lifetime workmanship warranty.',
       href: '/services/roof-replacement/'
     },
     {
@@ -111,6 +114,14 @@ export default function Home() {
   return (
     <>
       <HomeHero />
+      <section className="bg-white border-b border-light-border">
+        <ul className="container-custom flex flex-wrap justify-center gap-x-6 gap-y-2 py-4 text-sm text-text-secondary">
+          <li>Lifetime workmanship warranty</li>
+          <li>Kansas licensed #26-004886</li>
+          <li>Same-week inspections</li>
+        </ul>
+      </section>
+      <GoogleReviews max={5} heading="What homeowners say on Google" />
 
 
       {/* Services Grid with Flip Cards */}
@@ -274,7 +285,24 @@ export default function Home() {
 
       <RecentWorkStrip />
 
-      <GoogleReviews />
+      <section className="section-padding bg-white">
+        <div className="container-custom">
+          <h2 className="heading-2 mb-6 text-center">Areas we serve</h2>
+          <ul className="flex flex-wrap justify-center gap-3">
+            <li><Link href="/overland-park-ks/" className="text-teamwork-green hover:underline">Overland Park</Link></li>
+            <li><Link href="/olathe-ks/" className="text-teamwork-green hover:underline">Olathe</Link></li>
+            <li><Link href="/lenexa-ks/" className="text-teamwork-green hover:underline">Lenexa</Link></li>
+            <li><Link href="/leawood-ks/" className="text-teamwork-green hover:underline">Leawood</Link></li>
+            <li><span>Shawnee</span></li>
+            <li><span>Kansas City, KS</span></li>
+            <li><span>Kansas City, MO</span></li>
+            <li><span>Lee&apos;s Summit</span></li>
+            <li><Link href="/service-areas/" className="text-teamwork-green hover:underline">All service areas</Link></li>
+          </ul>
+        </div>
+      </section>
+
+      <GoogleReviews max={5} heading="What homeowners say on Google" />
 
       <CTABand title="Ready to Protect Your Home?" subtitle="Same-week inspections available. Book online or call now." />
     </>

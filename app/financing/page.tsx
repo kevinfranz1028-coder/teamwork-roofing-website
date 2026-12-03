@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { FiCheckCircle, FiDollarSign } from 'react-icons/fi'
 import CTABand from '@/components/CTABand'
+import { RouteSchema } from '@/components/SeoBlocks'
 import { withCanonical } from '@/lib/seo'
 
 export const metadata = withCanonical('/financing/', {
@@ -11,6 +12,7 @@ export const metadata = withCanonical('/financing/', {
 export default function FinancingPage() {
   return (
     <>
+      <RouteSchema crumbs={[{ name: 'Home', path: '/' }, { name: 'Financing', path: '/financing/' }]} />
       <section className="section-padding bg-light-bg">
         <div className="container-custom">
           <div className="text-center mb-16 max-w-3xl mx-auto">

@@ -34,10 +34,32 @@ export function requestScheme(request) {
   return scheme
 }
 
+const EXACT_REDIRECTS = {
+  '/book': '/inspect/',
+  '/book/': '/inspect/',
+  '/estimate': '/inspect/',
+  '/estimate/': '/inspect/',
+  '/projects': '/gallery/',
+  '/projects/': '/gallery/',
+}
+
+const LEGACY_CITY_PAGE = /^\/(overland-park-ks|leawood-ks|lenexa-ks)\/(roof-repair|emergency-roof-repair|roofing-contractor|roofing-companies|roof-replacement)\/?$/
+
+/** Path-only 301, or null when the path should stay. */
+export function canonicalPath(pathname) {
+  if (EXACT_REDIRECTS[pathname]) return EXACT_REDIRECTS[pathname]
+  const legacy = pathname.match(LEGACY_CITY_PAGE)
+  if (legacy) return `/${legacy[1]}/`
+  return null
+}
+
 /**
  * 301 www and http requests for the production host to
  * https://teamworkroofingkc.com, keeping the path and query.
- * Other hosts (pages.dev previews, localhost) are left alone.
+ * Legacy city sub-pages and the old /book, /estimate, and /projects
+ * paths 301 to their replacements on every host.
+ * Other hosts (pages.dev previews, localhost) are left alone
+ * except for those path redirects.
  * Returns null when the request is already canonical.
  */
 export function canonicalHostRedirect(request) {
@@ -46,10 +68,18 @@ export function canonicalHostRedirect(request) {
   const scheme = requestScheme(request)
   const isApex = hostname === APEX_HOST
   const isWww = hostname === `www.${APEX_HOST}`
+  const onProduction = isApex || isWww
+  const nextPath = canonicalPath(url.pathname)
 
-  if (!isApex && !isWww) return null
-  if (!isWww && scheme !== 'http') return null
+  if (!onProduction) {
+    if (!nextPath) return null
+    const destination = new URL(`${nextPath}${url.search}`, url.origin)
+    return Response.redirect(destination.toString(), 301)
+  }
 
-  const destination = new URL(`${url.pathname}${url.search}`, APEX_ORIGIN)
+  const path = nextPath || url.pathname
+  if (!isWww && scheme !== 'http' && !nextPath) return null
+
+  const destination = new URL(`${path}${url.search}`, APEX_ORIGIN)
   return Response.redirect(destination.toString(), 301)
 }

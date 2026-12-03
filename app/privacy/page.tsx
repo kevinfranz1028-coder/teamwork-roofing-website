@@ -1,3 +1,4 @@
+import { RouteSchema } from '@/components/SeoBlocks'
 import { withCanonical } from '@/lib/seo'
 
 export const metadata = withCanonical('/privacy/', {
@@ -7,6 +8,8 @@ export const metadata = withCanonical('/privacy/', {
 
 export default function PrivacyPage() {
   return (
+    <>
+      <RouteSchema crumbs={[{ name: 'Home', path: '/' }, { name: 'Privacy Policy', path: '/privacy/' }]} />
     <section className="section-padding bg-light-bg">
       <div className="container-custom max-w-4xl">
         <h1 className="heading-1 mb-8">Privacy Policy</h1>
@@ -94,5 +97,6 @@ export default function PrivacyPage() {
         </div>
       </div>
     </section>
+    </>
   )
 }

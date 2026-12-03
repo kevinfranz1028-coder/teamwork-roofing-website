@@ -1,240 +1,49 @@
+import { execSync } from 'child_process'
+import fs from 'fs'
 import { MetadataRoute } from 'next'
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://teamworkroofingkc.com'
+const baseUrl = 'https://teamworkroofingkc.com'
 
-  return [
-    // Homepage
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    // Main Services
-    {
-      url: `${baseUrl}/services/`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/services/roof-replacement/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/services/roof-repair/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/services/gutters/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/services/siding/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/services/windows/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/storm/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    // Booking & Contact
-    {
-      url: `${baseUrl}/inspect/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/contact/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    // Company Pages
-    {
-      url: `${baseUrl}/about/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/gallery/`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/reviews/`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    // Resources
-    {
-      url: `${baseUrl}/financing/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/warranty/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/materials/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/faq/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    // Legal
-    {
-      url: `${baseUrl}/privacy/`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/terms/`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    // Service Areas
-    {
-      url: `${baseUrl}/service-areas/`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    // Overland Park Pages
-    {
-      url: `${baseUrl}/overland-park-ks/`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/overland-park-ks/roof-repair/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/overland-park-ks/emergency-roof-repair/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/overland-park-ks/roofing-contractor/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/overland-park-ks/roofing-companies/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    // Leawood Pages
-    {
-      url: `${baseUrl}/leawood-ks/`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/leawood-ks/roof-repair/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/leawood-ks/emergency-roof-repair/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/leawood-ks/roof-replacement/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/leawood-ks/roofing-contractor/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/leawood-ks/roofing-companies/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    // Lenexa Pages
-    {
-      url: `${baseUrl}/lenexa-ks/`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/lenexa-ks/roof-repair/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/lenexa-ks/emergency-roof-repair/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/lenexa-ks/roof-replacement/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/lenexa-ks/roofing-contractor/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/lenexa-ks/roofing-companies/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-  ]
+const pages: { path: string; file: string }[] = [
+  { path: '/', file: 'app/page.tsx' },
+  { path: '/services/', file: 'app/services/page.tsx' },
+  { path: '/services/roof-replacement/', file: 'app/services/roof-replacement/page.tsx' },
+  { path: '/services/roof-repair/', file: 'app/services/roof-repair/page.tsx' },
+  { path: '/services/gutters/', file: 'app/services/gutters/page.tsx' },
+  { path: '/services/siding/', file: 'app/services/siding/page.tsx' },
+  { path: '/services/windows/', file: 'app/services/windows/page.tsx' },
+  { path: '/storm/', file: 'app/storm/page.tsx' },
+  { path: '/overland-park-ks/', file: 'app/overland-park-ks/page.tsx' },
+  { path: '/olathe-ks/', file: 'app/olathe-ks/page.tsx' },
+  { path: '/lenexa-ks/', file: 'app/lenexa-ks/page.tsx' },
+  { path: '/leawood-ks/', file: 'app/leawood-ks/page.tsx' },
+  { path: '/service-areas/', file: 'app/service-areas/page.tsx' },
+  { path: '/about/', file: 'app/about/page.tsx' },
+  { path: '/gallery/', file: 'app/gallery/page.tsx' },
+  { path: '/reviews/', file: 'app/reviews/page.tsx' },
+  { path: '/financing/', file: 'app/financing/page.tsx' },
+  { path: '/warranty/', file: 'app/warranty/page.tsx' },
+  { path: '/materials/', file: 'app/materials/page.tsx' },
+  { path: '/faq/', file: 'app/faq/page.tsx' },
+  { path: '/contact/', file: 'app/contact/page.tsx' },
+]
+
+function lastModified(file: string): Date {
+  try {
+    const iso = execSync(`git log -1 --format=%cI -- ${file}`, {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim()
+    if (iso) return new Date(iso)
+  } catch {
+    // git is unavailable in some builds. Use this file's own timestamp.
+  }
+  return fs.statSync(file).mtime
+}
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return pages.map((page) => ({
+    url: `${baseUrl}${page.path === '/' ? '/' : page.path}`,
+    lastModified: lastModified(page.file),
+  }))
 }
