@@ -1,11 +1,12 @@
 import { FiCheckCircle } from 'react-icons/fi'
 import CTABand from '@/components/CTABand'
 import TrustBlock from '@/components/TrustBlock'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/reviews/', {
   title: 'Customer Reviews | Teamwork Roofing Kansas City',
   description: 'See what Kansas City Metro homeowners say about our roofing, gutter, siding, and window services.',
-}
+})
 
 export default function ReviewsPage() {
   const topMentions = [

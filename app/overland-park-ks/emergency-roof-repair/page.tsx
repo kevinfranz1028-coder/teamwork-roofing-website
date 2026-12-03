@@ -2,11 +2,12 @@ import Link from 'next/link'
 import { FiPhone, FiMessageSquare, FiCheckCircle, FiAlertCircle } from 'react-icons/fi'
 import PromiseStrip from '@/components/PromiseStrip'
 import CTABand from '@/components/CTABand'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/overland-park-ks/emergency-roof-repair/', {
   title: 'Emergency Roof Repair Overland Park | Call/Text Now | Teamwork',
   description: 'Emergency roof repair in Overland Park, KS. Active leaks, storm damage, urgent repairs. Same-day response. Call or text 913-277-9925 now.',
-}
+})
 
 export default function EmergencyRoofRepairPage() {
   return (

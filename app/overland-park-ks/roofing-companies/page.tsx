@@ -1,12 +1,12 @@
 import Link from 'next/link'
 import { FiCheckCircle, FiX, FiAlertTriangle } from 'react-icons/fi'
 import CTABand from '@/components/CTABand'
-import LocalProjectsSection from '@/components/LocalProjectsSection'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/overland-park-ks/roofing-companies/', {
   title: 'Best Roofing Companies in Overland Park, KS | Hiring Checklist | Teamwork',
   description: 'How to choose a roofing company in Overland Park. Checklist, questions to ask, red flags to avoid. Make an informed decision.',
-}
+})
 
 export default function RoofingCompaniesPage() {
   const checklist = [
@@ -161,8 +161,6 @@ export default function RoofingCompaniesPage() {
           </div>
         </div>
       </section>
-
-      <LocalProjectsSection city="Overland Park" />
 
       <section className="section-padding bg-white">
         <div className="container-custom">

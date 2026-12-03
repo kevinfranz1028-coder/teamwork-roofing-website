@@ -1,10 +1,11 @@
 import { FiShield, FiClock, FiCheckCircle, FiCamera, FiDollarSign, FiUsers } from 'react-icons/fi'
 import CTABand from '@/components/CTABand'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/about/', {
   title: 'About Us | Teamwork Roofing Services Kansas City',
   description: 'Learn about Teamwork Roofing Services and our commitment to partnership, quality, and transparency in Kansas City Metro.',
-}
+})
 
 export default function AboutPage() {
   return (

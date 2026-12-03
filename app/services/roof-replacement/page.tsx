@@ -3,11 +3,12 @@ import { FiCheckCircle, FiDollarSign, FiShield, FiClock } from 'react-icons/fi'
 import PromiseStrip from '@/components/PromiseStrip'
 import CTABand from '@/components/CTABand'
 import BrandsWeInstall from '@/components/BrandsWeInstall'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/services/roof-replacement/', {
   title: 'Roof Replacement Kansas City | Teamwork Roofing Services',
   description: 'Premium roof replacement services in Kansas City Metro. Same-week inspections, photo documentation, financing available. Licensed & insured.',
-}
+})
 
 export default function RoofReplacementPage() {
   const signs = [

@@ -3,11 +3,12 @@ import { FiCheckCircle, FiCamera, FiClipboard } from 'react-icons/fi'
 import PromiseStrip from '@/components/PromiseStrip'
 import CTABand from '@/components/CTABand'
 import BrandsWeInstall from '@/components/BrandsWeInstall'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/storm/', {
   title: 'Storm Damage Inspection Kansas City | Teamwork Roofing',
   description: 'Professional storm damage inspection and documentation in Kansas City Metro. Full exterior assessment: roof, gutters, siding, windows.',
-}
+})
 
 export default function StormPage() {
   return (

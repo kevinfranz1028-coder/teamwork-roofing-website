@@ -2,13 +2,13 @@ import Link from 'next/link'
 import { FiShield, FiClock, FiCamera, FiDollarSign, FiCheckCircle, FiStar } from 'react-icons/fi'
 import PromiseStrip from '@/components/PromiseStrip'
 import CTABand from '@/components/CTABand'
-import LocalProjectsSection from '@/components/LocalProjectsSection'
 import { cities } from '@/content/cities'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/lenexa-ks/roofing-contractor/', {
   title: 'Roofing Contractor Lenexa, KS | Warranty + Financing | Teamwork',
   description: 'Your Lenexa roofing contractor built on partnership. Same-week inspections, photo-proof documentation, clean site guarantee, financing, warranty.',
-}
+})
 
 const cityData = cities['lenexa-ks']
 
@@ -139,8 +139,6 @@ export default function RoofingContractorPage() {
           </div>
         </div>
       </section>
-
-      <LocalProjectsSection city={cityData.cityName} />
 
       <section className="section-padding bg-light-bg">
         <div className="container-custom">

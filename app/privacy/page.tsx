@@ -1,7 +1,9 @@
-export const metadata = {
+import { withCanonical } from '@/lib/seo'
+
+export const metadata = withCanonical('/privacy/', {
   title: 'Privacy Policy | Teamwork Roofing Services',
   description: 'Privacy policy for Teamwork Roofing Services LLC',
-}
+})
 
 export default function PrivacyPage() {
   return (

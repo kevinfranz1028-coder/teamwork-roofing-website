@@ -2,13 +2,13 @@ import Link from 'next/link'
 import { FiCheckCircle, FiPhone, FiMessageSquare, FiShield } from 'react-icons/fi'
 import PromiseStrip from '@/components/PromiseStrip'
 import CTABand from '@/components/CTABand'
-import LocalProjectsSection from '@/components/LocalProjectsSection'
 import NeighborhoodsSection from '@/components/NeighborhoodsSection'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/overland-park-ks/roof-repair/', {
   title: 'Roof Repair Overland Park, KS | Same-Week Inspections | Teamwork',
   description: 'Fast, professional roof repair in Overland Park. Same-week inspections, photo-proof documentation, honest repair vs replace guidance. Call 913-277-9925',
-}
+})
 
 export default function OverlandParkRoofRepairPage() {
   const commonProblems = [
@@ -204,8 +204,6 @@ export default function OverlandParkRoofRepairPage() {
           </div>
         </div>
       </section>
-
-      <LocalProjectsSection city="Overland Park" />
 
       <NeighborhoodsSection city="Overland Park" neighborhoods={neighborhoods} />
 

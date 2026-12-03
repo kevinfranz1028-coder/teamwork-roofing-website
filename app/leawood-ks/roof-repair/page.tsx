@@ -2,14 +2,14 @@ import Link from 'next/link'
 import { FiCheckCircle, FiPhone, FiMessageSquare, FiShield } from 'react-icons/fi'
 import PromiseStrip from '@/components/PromiseStrip'
 import CTABand from '@/components/CTABand'
-import LocalProjectsSection from '@/components/LocalProjectsSection'
 import NeighborhoodsSection from '@/components/NeighborhoodsSection'
 import { cities } from '@/content/cities'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/leawood-ks/roof-repair/', {
   title: 'Roof Repair Leawood, KS | Same-Week Inspections | Teamwork',
   description: 'Fast, professional roof repair in Leawood. Same-week inspections, photo-proof documentation, honest repair vs replace guidance. Call 913-277-9925',
-}
+})
 
 const cityData = cities['leawood-ks']
 
@@ -192,8 +192,6 @@ export default function LeawoodRoofRepairPage() {
           </div>
         </div>
       </section>
-
-      <LocalProjectsSection city={cityData.cityName} />
 
       <NeighborhoodsSection city={cityData.cityName} neighborhoods={cityData.neighborhoods} />
 

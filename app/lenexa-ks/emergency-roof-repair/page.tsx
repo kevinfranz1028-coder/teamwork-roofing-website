@@ -3,11 +3,12 @@ import { FiPhone, FiMessageSquare, FiCheckCircle, FiAlertCircle } from 'react-ic
 import PromiseStrip from '@/components/PromiseStrip'
 import CTABand from '@/components/CTABand'
 import { cities } from '@/content/cities'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/lenexa-ks/emergency-roof-repair/', {
   title: 'Emergency Roof Repair Lenexa | Call/Text Now | Teamwork',
   description: 'Emergency roof repair in Lenexa, KS. Active leaks, storm damage, urgent repairs. Same-day response. Call or text 913-277-9925 now.',
-}
+})
 
 const cityData = cities['lenexa-ks']
 
