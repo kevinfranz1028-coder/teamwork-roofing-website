@@ -1,6 +1,7 @@
 import { FiCheckCircle } from 'react-icons/fi'
 import CTABand from '@/components/CTABand'
 import TrustBlock from '@/components/TrustBlock'
+import GoogleReviews from '@/components/GoogleReviews'
 import { withCanonical } from '@/lib/seo'
 
 export const metadata = withCanonical('/reviews/', {
@@ -49,6 +50,8 @@ export default function ReviewsPage() {
           </div>
         </div>
       </section>
+
+      <GoogleReviews showIntro={false} />
 
       <CTABand title="Join Our Happy Customers" subtitle="Experience the Teamwork difference on your next project" />
     </>

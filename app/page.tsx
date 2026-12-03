@@ -7,6 +7,7 @@ import BrandsWeInstall from '@/components/BrandsWeInstall'
 import TrustBlock from '@/components/TrustBlock'
 import RecentWorkStrip from '@/components/RecentWorkStrip'
 import HomeHero from '@/components/HomeHero'
+import GoogleReviews from '@/components/GoogleReviews'
 
 import { withCanonical } from '@/lib/seo'
 
@@ -272,6 +273,8 @@ export default function Home() {
       <BrandsWeInstall variant="full" />
 
       <RecentWorkStrip />
+
+      <GoogleReviews />
 
       <CTABand title="Ready to Protect Your Home?" subtitle="Same-week inspections available. Book online or call now." />
     </>
