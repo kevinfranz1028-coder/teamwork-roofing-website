@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { IBM_Plex_Mono, Inter, Inter_Tight } from 'next/font/google'
+import localFont from 'next/font/local'
 import Script from 'next/script'
 import './globals.css'
 import Header from '@/components/Header'
@@ -8,23 +8,25 @@ import MobileBottomBar from '@/components/MobileBottomBar'
 import SchemaMarkup from '@/components/SchemaMarkup'
 import HubSpotTracking from '@/components/HubSpotTracking'
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+const inter = localFont({
+  src: './fonts/inter-latin.woff2',
+  weight: '100 900',
   variable: '--font-body',
   display: 'swap',
 })
 
-const interTight = Inter_Tight({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
+const interTight = localFont({
+  src: './fonts/inter-tight-latin.woff2',
+  weight: '100 900',
   variable: '--font-display',
   display: 'swap',
 })
 
-const plexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
+const plexMono = localFont({
+  src: [
+    { path: './fonts/ibm-plex-mono-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/ibm-plex-mono-500.woff2', weight: '500', style: 'normal' },
+  ],
   variable: '--font-mono',
   display: 'swap',
 })
