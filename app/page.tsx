@@ -83,7 +83,7 @@ export default function Home() {
       title: 'Same-Week Inspection',
       shortDesc: 'We arrive fast',
       frontDesc: 'Professional assessment',
-      backDesc: 'Our bonded team arrives within the week with all necessary equipment. We conduct a thorough inspection of your roof and exterior.'
+      backDesc: 'Our team arrives within the week with all necessary equipment. We conduct a thorough inspection of your roof and exterior.'
     },
     {
       number: '03',
@@ -274,7 +274,7 @@ export default function Home() {
         <div className="container-custom">
           <div className="max-w-3xl mx-auto text-center mb-16">
             <h2 className="heading-2 mb-4">Why Choose Teamwork Roofing</h2>
-            <p className="text-lg text-text-secondary">Bonded, warranted, and local</p>
+            <p className="text-lg text-text-secondary">Insured, warranted, and local</p>
           </div>
 
           <TrustBlock />

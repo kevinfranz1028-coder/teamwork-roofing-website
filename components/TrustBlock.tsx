@@ -19,9 +19,9 @@ export default function TrustBlock() {
           <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-teamwork-green/10 flex items-center justify-center">
             <FiCheckCircle className="w-6 h-6 text-teamwork-green" />
           </div>
-          <h3 className="font-semibold mb-2">Bonded</h3>
+          <h3 className="font-semibold mb-2">Licensed and insured</h3>
           <p className="text-sm text-text-secondary">
-            Fully bonded for your protection and peace of mind
+            Licensed and insured for your protection and peace of mind
           </p>
         </div>
 

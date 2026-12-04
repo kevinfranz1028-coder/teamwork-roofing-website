@@ -13,7 +13,7 @@ export default function HomeHero() {
               Roofing, Gutters, and Siding for Overland Park and the Kansas City Metro
             </h1>
             <p className="text-xl mb-8 text-green-50">
-              Bonded contractor. Lifetime workmanship warranty. Same-week inspections.
+              Licensed and insured contractor. Lifetime workmanship warranty. Same-week inspections.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <a
