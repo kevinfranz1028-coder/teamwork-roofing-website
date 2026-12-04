@@ -18,7 +18,7 @@ export default function SidingPage() {
         serviceType="Siding installation and repair"
         pagePath="/services/siding/"
       />
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom">
           <div className="max-w-3xl">
             <h1 className="heading-1 mb-6">
@@ -37,7 +37,7 @@ export default function SidingPage() {
 
       <PromiseStrip />
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom">
           <h2 className="heading-2 mb-12 text-center">Siding Materials</h2>
           <div className="grid md:grid-cols-3 gap-8">

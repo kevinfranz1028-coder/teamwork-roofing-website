@@ -19,7 +19,7 @@ export default function GuttersPage() {
         serviceType="Gutter installation and repair"
         pagePath="/services/gutters/"
       />
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom">
           <div className="max-w-3xl">
             <h1 className="heading-1 mb-6">
@@ -38,7 +38,7 @@ export default function GuttersPage() {
 
       <PromiseStrip />
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom">
           <h2 className="heading-2 mb-12 text-center">Our Gutter Services</h2>
           <div className="grid md:grid-cols-3 gap-8">
@@ -75,7 +75,7 @@ export default function GuttersPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom">
           <h2 className="heading-2 mb-12 text-center">Signs of Failing Gutters</h2>
           <div className="grid md:grid-cols-2 gap-4 max-w-3xl mx-auto">

@@ -18,7 +18,7 @@ export default function FAQPage() {
         ]}
         faqs={allFaqs}
       />
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h1 className="heading-1 mb-6">Frequently Asked Questions</h1>
           <p className="text-xl text-text-secondary mb-10">

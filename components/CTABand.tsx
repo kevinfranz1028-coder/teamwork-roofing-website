@@ -10,21 +10,21 @@ export default function CTABand({
   subtitle = "Book your same-week inspection or get a quick estimate today"
 }: CTABandProps) {
   return (
-    <section className="bg-gradient-to-r from-teamwork-green to-teamwork-green-dark">
+    <section className="border-t border-line bg-graphite">
       <div className="container-custom py-16">
-        <div className="text-center mb-8">
-          <h2 className="heading-2 mb-4 text-white">{title}</h2>
-          <p className="text-xl text-white/90 max-w-2xl mx-auto">{subtitle}</p>
+        <div className="mb-8 max-w-2xl">
+          <h2 className="heading-2 mb-4">{title}</h2>
+          <p className="text-lg text-steel">{subtitle}</p>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <Link href="/inspect/" className="px-6 py-3 bg-white text-teamwork-green font-semibold rounded-lg hover:bg-gray-100 transition-all shadow-lg">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Link href="/inspect/" className="btn-primary">
             Book Same-Week Inspection
           </Link>
-          <Link href="/inspect/" className="px-6 py-3 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-teamwork-green transition-all">
+          <Link href="/inspect/" className="btn-secondary">
             Start Teamwork Estimate
           </Link>
-          <a href="tel:9132779925" className="px-6 py-3 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-teamwork-green transition-all">
+          <a href="tel:9132779925" className="btn-secondary">
             Call 913-277-9925
           </a>
         </div>

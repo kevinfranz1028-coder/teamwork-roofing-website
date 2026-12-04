@@ -12,7 +12,7 @@ export default function WarrantyPage() {
   return (
     <>
       <RouteSchema crumbs={[{ name: 'Home', path: '/' }, { name: 'Warranty', path: '/warranty/' }]} />
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom">
           <div className="text-center mb-16 max-w-3xl mx-auto">
             <FiShield className="w-16 h-16 text-teamwork-green mx-auto mb-6" />
@@ -91,7 +91,7 @@ export default function WarrantyPage() {
               </div>
             </div>
 
-            <div className="group card bg-white hover:border-teamwork-green transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+            <div className="group card bg-raised hover:border-teamwork-green transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
               <h2 className="heading-3 mb-6 group-hover:text-teamwork-green transition-colors">How to Request Warranty Support</h2>
               <div className="space-y-4">
                 <p className="text-text-secondary">If you experience an issue you believe is covered under warranty:</p>

@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import GoogleReviews from '@/components/GoogleReviews'
 import { AreasWeServe, FaqList, PageCta, PhoneLink, RouteSchema } from '@/components/SeoBlocks'
 import { withCanonical } from '@/lib/seo'
 import type { Faq } from '@/lib/schema'
@@ -47,7 +46,7 @@ export default function RoofRepairPage() {
     <>
       <RouteSchema crumbs={crumbs} faqs={faqs} serviceType="Roof repair" pagePath="/services/roof-repair/" />
 
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h1 className="heading-1 mb-6">Roof Repair in Overland Park and the Kansas City Metro</h1>
           <p className="text-lg text-text-secondary mb-8">
@@ -57,7 +56,7 @@ export default function RoofRepairPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Problems we repair</h2>
           <ul className="space-y-3 text-text-secondary">
@@ -72,7 +71,7 @@ export default function RoofRepairPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">How a Teamwork roof repair works</h2>
           <ol className="list-decimal pl-5 space-y-3 text-text-secondary">
@@ -86,7 +85,7 @@ export default function RoofRepairPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Repair or replace? How we think about it</h2>
           <p className="text-text-secondary">
@@ -95,7 +94,7 @@ export default function RoofRepairPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Why homeowners call us for repairs</h2>
           <ul className="list-disc pl-5 space-y-2 text-text-secondary">
@@ -108,7 +107,7 @@ export default function RoofRepairPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Keep small problems from getting bigger</h2>
           <p className="text-text-secondary">
@@ -117,7 +116,7 @@ export default function RoofRepairPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Serving the Kansas City metro</h2>
           <p className="text-text-secondary">
@@ -128,8 +127,7 @@ export default function RoofRepairPage() {
 
       <AreasWeServe />
       <FaqList faqs={faqs} />
-      <GoogleReviews max={5} heading="What homeowners say on Google" />
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom">
           <PageCta title="Book a roof inspection" primary="Book a Roof Inspection" />
         </div>

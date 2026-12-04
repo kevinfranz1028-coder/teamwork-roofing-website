@@ -33,36 +33,33 @@ function InspectContent() {
   }
 
   return (
-    <div className="min-h-screen bg-light-bg">
+    <div className="min-h-screen bg-graphite">
       {/* Header Section */}
-      <section className="section-padding bg-gradient-to-br from-teamwork-green to-green-700">
-        <div className="container-custom max-w-2xl text-center">
-          <h2 className="heading-2 text-white mb-4">
+      <section className="section-padding border-b border-line">
+        <div className="container-custom max-w-2xl">
+          <h2 className="heading-2 mb-4">
             Schedule your inspection
           </h2>
-          <p className="text-xl text-green-50 mb-8">
+          <p className="text-xl text-steel mb-8">
             Free roof inspection with photo documentation for insurance claims. Local Kansas City crew ready to serve.
           </p>
 
-          {/* Primary CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6">
-            {/* Call Button */}
+          <div className="flex flex-col sm:flex-row gap-4 mb-6">
             <a
               href="tel:+19132779925"
               onClick={handleBookingClick}
-              className="btn-primary bg-white text-teamwork-green hover:bg-gray-100 flex items-center justify-center gap-2 text-lg py-4 px-8"
+              className="btn-primary gap-2 text-lg py-4 px-8"
             >
               <FiPhone className="w-6 h-6" />
               Call (913) 277-9925
             </a>
 
-            {/* Schedule Online Button */}
             <a
               href="https://calendar.app.google/ojMPE3CEdiNJXJEk9"
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleBookingClick}
-              className="btn-secondary border-white text-white hover:bg-white hover:text-teamwork-green flex items-center justify-center gap-2 text-lg py-4 px-8"
+              className="btn-secondary gap-2 text-lg py-4 px-8"
             >
               <FiCalendar className="w-6 h-6" />
               Pick a Time
@@ -110,28 +107,13 @@ function InspectContent() {
             </div>
 
             {/* Additional Info */}
-            <div className="mt-8 pt-6 border-t border-light-border">
-              <h3 className="font-semibold text-center mb-4">What to Expect</h3>
-              <div className="grid sm:grid-cols-3 gap-4 text-sm text-text-secondary">
-                <div className="text-center">
-                  <div className="w-12 h-12 rounded-full bg-teamwork-green/10 flex items-center justify-center mx-auto mb-2">
-                    <span className="text-teamwork-green font-bold text-lg">1</span>
-                  </div>
-                  <p>Pick your time</p>
-                </div>
-                <div className="text-center">
-                  <div className="w-12 h-12 rounded-full bg-teamwork-green/10 flex items-center justify-center mx-auto mb-2">
-                    <span className="text-teamwork-green font-bold text-lg">2</span>
-                  </div>
-                  <p>Free inspection</p>
-                </div>
-                <div className="text-center">
-                  <div className="w-12 h-12 rounded-full bg-teamwork-green/10 flex items-center justify-center mx-auto mb-2">
-                    <span className="text-teamwork-green font-bold text-lg">3</span>
-                  </div>
-                  <p>Insurance help</p>
-                </div>
-              </div>
+            <div className="mt-8 border-t border-line pt-6">
+              <h3 className="mb-4 font-medium text-paper">What to Expect</h3>
+              <ol className="grid gap-4 text-sm text-steel sm:grid-cols-3">
+                <li><span className="label mr-2">01</span>Pick your time</li>
+                <li><span className="label mr-2">02</span>Free inspection</li>
+                <li><span className="label mr-2">03</span>Insurance help</li>
+              </ol>
             </div>
           </div>
 
@@ -146,7 +128,7 @@ function InspectContent() {
 export default function InspectBooking() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-light-bg flex items-center justify-center">
+      <div className="min-h-screen bg-graphite flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-teamwork-green mx-auto mb-4"></div>
           <p className="text-text-secondary">Loading...</p>

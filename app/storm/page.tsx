@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import GoogleReviews from '@/components/GoogleReviews'
 import ResponsiveImage from '@/components/ResponsiveImage'
 import { AreasWeServe, FaqList, PageCta, PhoneLink, RouteSchema } from '@/components/SeoBlocks'
 import { withCanonical } from '@/lib/seo'
@@ -47,13 +46,13 @@ export default function StormPage() {
     <>
       <RouteSchema crumbs={crumbs} faqs={faqs} serviceType="Storm damage roof inspection and repair" pagePath="/storm/" />
 
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h1 className="heading-1 mb-6">Hail and Storm Damage Roof Repair, With Insurance Claim Support</h1>
           <p className="text-lg text-text-secondary mb-6">
             Kansas City sits in an active hail and severe-storm region, and a single storm can leave damage on a roof that you cannot see from the ground. Teamwork Roofing Services inspects roofs after hail and wind, documents what we find with photos and a written scope, and repairs or replaces the roof if the damage calls for it. We serve homeowners in <Link href="/overland-park-ks/" className="text-teamwork-green hover:underline">Overland Park</Link>, <Link href="/olathe-ks/" className="text-teamwork-green hover:underline">Olathe</Link>, <Link href="/lenexa-ks/" className="text-teamwork-green hover:underline">Lenexa</Link>, <Link href="/leawood-ks/" className="text-teamwork-green hover:underline">Leawood</Link>, Shawnee, Kansas City, KS and MO, Lee&apos;s Summit, and the surrounding metro.
           </p>
-          <div className="bg-white border border-light-border rounded-lg p-4 mb-8">
+          <div className="bg-raised border border-light-border rounded-lg p-4 mb-8">
             <p className="text-sm text-text-secondary font-semibold mb-2">Important (Kansas and Missouri):</p>
             <p className="text-sm text-text-secondary">
               We provide inspection documentation and repair estimates. We are not public adjusters, do not negotiate or settle claims, and do not interpret policy coverage or guarantee claim outcomes.
@@ -63,7 +62,7 @@ export default function StormPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">What storm damage can look like</h2>
           <p className="text-text-secondary mb-4">
@@ -81,7 +80,7 @@ export default function StormPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">What you get from a Teamwork storm inspection</h2>
           <ul className="list-disc pl-5 space-y-2 text-text-secondary mb-4">
@@ -96,7 +95,7 @@ export default function StormPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">What we do and do not do on insurance claims</h2>
           <p className="text-text-secondary mb-4">We want to be clear about our role, because it protects you.</p>
@@ -105,7 +104,7 @@ export default function StormPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">What to do after a storm</h2>
           <ol className="list-decimal pl-5 space-y-3 text-text-secondary">
@@ -122,7 +121,7 @@ export default function StormPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Repair or replace after hail?</h2>
           <p className="text-text-secondary">
@@ -131,13 +130,13 @@ export default function StormPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Real jobs from around the metro</h2>
           <p className="text-text-secondary mb-6">
             Our <Link href="/gallery/" className="text-teamwork-green hover:underline">project gallery</Link> includes a hail damage inspection in Olathe and storm damage roof replacements in Kansas City, KS. Photos are from our own jobs.
           </p>
-          <div className="relative aspect-[4/3] rounded-lg overflow-hidden bg-gray-100 mb-4">
+          <div className="relative aspect-[4/3] rounded-lg overflow-hidden bg-raised mb-4">
             <ResponsiveImage
               src="/gallery/olathe-002/olathe-002-detail-3.jpg"
               alt="Hail impact marks and granule loss on asphalt shingles in Olathe"
@@ -147,7 +146,7 @@ export default function StormPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Workmanship you can count on</h2>
           <p className="text-text-secondary">
@@ -159,10 +158,9 @@ export default function StormPage() {
         </div>
       </section>
 
-      <GoogleReviews max={5} heading="What homeowners say on Google" />
       <FaqList faqs={faqs} />
       <AreasWeServe />
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom">
           <PageCta title="Book a storm inspection" primary="Book a Storm Inspection" />
         </div>

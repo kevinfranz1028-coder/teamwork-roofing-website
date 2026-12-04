@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Open_Sans, Oswald } from 'next/font/google'
+import localFont from 'next/font/local'
 import Script from 'next/script'
 import './globals.css'
 import Header from '@/components/Header'
@@ -8,8 +8,28 @@ import MobileBottomBar from '@/components/MobileBottomBar'
 import SchemaMarkup from '@/components/SchemaMarkup'
 import HubSpotTracking from '@/components/HubSpotTracking'
 
-const openSans = Open_Sans({ subsets: ['latin'] })
-const oswald = Oswald({ subsets: ['latin'], variable: '--font-heading' })
+const inter = localFont({
+  src: './fonts/inter-latin.woff2',
+  weight: '100 900',
+  variable: '--font-body',
+  display: 'swap',
+})
+
+const interTight = localFont({
+  src: './fonts/inter-tight-latin.woff2',
+  weight: '100 900',
+  variable: '--font-display',
+  display: 'swap',
+})
+
+const plexMono = localFont({
+  src: [
+    { path: './fonts/ibm-plex-mono-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/ibm-plex-mono-500.woff2', weight: '500', style: 'normal' },
+  ],
+  variable: '--font-mono',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://teamworkroofingkc.com'),
@@ -42,11 +62,11 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${interTight.variable} ${plexMono.variable}`}>
       <head>
         <SchemaMarkup />
       </head>
-      <body className={`${openSans.className} ${oswald.variable}`}>
+      <body className={inter.className}>
         {/* HubSpot Tracking Code - Site-Wide Analytics */}
         <Script
           id="hubspot-tracking"

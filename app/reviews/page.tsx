@@ -17,7 +17,7 @@ export default function ReviewsPage() {
           { name: 'Reviews', path: '/reviews/' },
         ]}
       />
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl text-center">
           <h1 className="heading-1 mb-6">Google Reviews</h1>
           <p className="text-xl text-text-secondary mb-8">
@@ -29,7 +29,7 @@ export default function ReviewsPage() {
         </div>
       </section>
       <GoogleReviews max={5} heading="What homeowners say on Google" showIntro={false} />
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom">
           <PageCta title="Ready for an inspection?" primary="Book a Roof Inspection" />
         </div>

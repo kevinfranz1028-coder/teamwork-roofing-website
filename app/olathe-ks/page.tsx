@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import GoogleReviews from '@/components/GoogleReviews'
 import ResponsiveImage from '@/components/ResponsiveImage'
 import { FaqList, PageCta, PhoneLink, RouteSchema, ServicesInCity } from '@/components/SeoBlocks'
 import { withCanonical } from '@/lib/seo'
@@ -30,7 +29,7 @@ export default function OlathePage() {
     <>
       <RouteSchema crumbs={crumbs} faqs={faqs} cityName="Olathe" pagePath="/olathe-ks/" />
 
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h1 className="heading-1 mb-6">Roofing Contractor in Olathe, KS</h1>
           <p className="text-lg text-text-secondary mb-8">
@@ -40,7 +39,7 @@ export default function OlathePage() {
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">A city with roofs of every age</h2>
           <p className="text-text-secondary">
@@ -49,13 +48,13 @@ export default function OlathePage() {
         </div>
       </section>
 
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Hail and storm damage in Olathe</h2>
           <p className="text-text-secondary mb-6">
             Olathe sits in the same severe-weather region as the rest of the Kansas City area, and hail and wind damage are common reasons for a roof inspection. Our gallery includes a <Link href="/gallery/" className="text-teamwork-green hover:underline">hail damage inspection in Olathe</Link>, with photos of impact marks and granule loss on asphalt shingles. After a storm we look at the roof, gutters, siding, and windows, and we give you photos and a written scope. If you file an insurance claim, you can share our documentation with your insurer, and we can be on site when your adjuster visits if you ask. We are not public adjusters, so we do not negotiate claims or interpret your policy. Details are on our <Link href="/storm/" className="text-teamwork-green hover:underline">storm damage page</Link>.
           </p>
-          <div className="relative aspect-[4/3] rounded-lg overflow-hidden bg-gray-100">
+          <div className="relative aspect-[4/3] rounded-lg overflow-hidden bg-raised">
             <ResponsiveImage
               src="/gallery/olathe-002/olathe-002-before-1.jpg"
               alt="Hail damage marked during roof inspection in Olathe"
@@ -64,7 +63,7 @@ export default function OlathePage() {
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Services for Olathe homeowners</h2>
           <ul className="space-y-3 text-text-secondary">
@@ -77,7 +76,7 @@ export default function OlathePage() {
         </div>
       </section>
 
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">HOAs, permits, and paperwork</h2>
           <p className="text-text-secondary">
@@ -86,7 +85,7 @@ export default function OlathePage() {
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">What working with us looks like</h2>
           <ol className="list-decimal pl-5 space-y-3 text-text-secondary mb-4">
@@ -102,7 +101,7 @@ export default function OlathePage() {
         </div>
       </section>
 
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Neighboring cities we serve</h2>
           <p className="text-text-secondary">
@@ -111,7 +110,7 @@ export default function OlathePage() {
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Kansas licensed</h2>
           <p className="text-text-secondary">
@@ -122,8 +121,7 @@ export default function OlathePage() {
 
       <ServicesInCity city="Olathe" />
       <FaqList faqs={faqs} />
-      <GoogleReviews max={5} heading="What homeowners say on Google" />
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom">
           <PageCta title="Book an Olathe inspection" primary="Book an Olathe Roof Inspection" />
         </div>

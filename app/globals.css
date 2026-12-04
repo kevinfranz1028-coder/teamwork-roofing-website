@@ -2,28 +2,75 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600;700;800&display=swap');
+:root {
+  --graphite: #1e1f1e;
+  --raised: #262726;
+  --paper: #f3f2ee;
+  --steel: #b4bab8;
+  --steel-dim: #9aa19e;
+  --line: rgba(180, 186, 184, 0.28);
+  --green: #1a6b28;
+  --forest: #185028;
+}
 
 @layer base {
   * {
-    @apply border-light-border;
+    @apply border-line;
   }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-light-bg text-text-primary antialiased;
+    @apply bg-graphite text-paper antialiased;
+    background-image: linear-gradient(to right, rgba(180, 186, 184, 0.055) 1px, transparent 1px);
+    background-size: 25% 100%;
+  }
+
+  @media (min-width: 1024px) {
+    body {
+      background-size: 8.333% 100%;
+    }
+  }
+
+  ::selection {
+    background: #1a6b28;
+    color: #f3f2ee;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d7e3d4;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 1023px) {
+    body {
+      padding-bottom: 4.75rem;
+    }
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply px-6 py-3 bg-teamwork-green text-white font-semibold rounded-lg hover:bg-teamwork-green-dark transition-all duration-200 shadow-md hover:shadow-lg;
+    @apply inline-flex items-center justify-center px-5 py-2.5 bg-teamwork-green text-white font-medium tracking-wide transition-colors duration-200;
+  }
+
+  .btn-primary:hover {
+    background-color: #185028;
   }
 
   .btn-secondary {
-    @apply px-6 py-3 bg-transparent border-2 border-teamwork-green text-teamwork-green font-semibold rounded-lg hover:bg-teamwork-green hover:text-white transition-all duration-200;
+    @apply inline-flex items-center justify-center px-5 py-2.5 bg-transparent border border-steel text-paper font-medium tracking-wide transition-colors duration-200;
+  }
+
+  .btn-secondary:hover {
+    @apply border-paper text-paper;
   }
 
   .card {
-    @apply bg-white border border-light-border rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow;
+    @apply bg-raised border border-line p-6 shadow-none;
+    border-radius: 0;
   }
 
   .container-custom {
@@ -35,34 +82,181 @@
   }
 
   .heading-1 {
-    @apply text-4xl md:text-5xl lg:text-6xl font-bold leading-tight;
-    font-family: 'Oswald', Arial, Helvetica, sans-serif;
+    @apply text-4xl md:text-5xl lg:text-6xl font-medium leading-[0.95] tracking-[-0.035em];
+    font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif;
   }
 
   .heading-2 {
-    @apply text-3xl md:text-4xl lg:text-5xl font-bold leading-tight;
-    font-family: 'Oswald', Arial, Helvetica, sans-serif;
+    @apply text-3xl md:text-4xl lg:text-5xl font-medium leading-[0.98] tracking-[-0.03em];
+    font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif;
   }
 
   .heading-3 {
-    @apply text-2xl md:text-3xl font-bold leading-tight;
-    font-family: 'Oswald', Arial, Helvetica, sans-serif;
+    @apply text-2xl md:text-3xl font-medium leading-tight tracking-[-0.02em];
+    font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif;
   }
 
   .heading-4 {
-    @apply text-xl md:text-2xl font-semibold leading-tight;
-    font-family: 'Oswald', Arial, Helvetica, sans-serif;
+    @apply text-xl md:text-2xl font-medium leading-tight tracking-[-0.02em];
+    font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 0.5rem 0.4rem;
+    font-size: 0.84rem;
+    color: #f3f2ee;
+  }
+
+  .nav-link:hover {
+    color: #b4bab8;
+  }
+
+  .label {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #b4bab8;
+  }
+
+  .numeral {
+    font-family: var(--font-display), 'Arial Narrow', Arial, sans-serif;
+    font-weight: 500;
+    font-size: clamp(4.5rem, 11vw, 8.5rem);
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    background: linear-gradient(185deg, #e4e7e5 0%, #b4bab8 38%, #6e736f 72%, #3a3d3b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .rule {
+    border-color: var(--line);
+  }
+
+  .compare-frame {
+    container-type: inline-size;
+  }
+
+  .compare-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: transparent;
+    cursor: ew-resize;
+    appearance: none;
+    touch-action: none;
+  }
+
+  .compare-range::-webkit-slider-runnable-track {
+    height: 100%;
+    background: transparent;
+  }
+
+  .compare-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-top: calc(50% - 1.125rem);
+    border-radius: 999px;
+    border: 1px solid #1e1f1e;
+    background: #f3f2ee;
+    box-shadow: 0 0 0 6px rgba(243, 242, 238, 0.18);
+    cursor: ew-resize;
+  }
+
+  .compare-range::-moz-range-track {
+    height: 100%;
+    background: transparent;
+    border: 0;
+  }
+
+  .compare-range::-moz-range-thumb {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    border: 1px solid #1e1f1e;
+    background: #f3f2ee;
+    cursor: ew-resize;
   }
 
   /* Google Maps text attribution. Keep the words "Google Maps" unmodified. */
   .gmp-attribution {
-    font-family: 'Open Sans', sans-serif;
+    font-family: var(--font-body), 'Source Sans 3', sans-serif;
     font-style: normal;
     font-weight: 400;
     font-size: 1rem;
     line-height: 1.25;
     letter-spacing: normal;
     white-space: nowrap;
-    color: #5e5e5e;
+    color: #b4bab8;
+  }
+}
+
+/* HubSpot injects its own form CSS. Keep fields light and labels readable on graphite. */
+.hs-form label,
+.hs-form .hs-richtext,
+.hs-form .hs-error-msg {
+  color: #f3f2ee;
+}
+
+.hs-form input:not([type='submit']),
+.hs-form textarea,
+.hs-form select {
+  background: #f3f2ee;
+  color: #1e1f1e;
+}
+
+/* Brand green is reserved for fills. On graphite it fails as small text. */
+.text-teamwork-green,
+.group:hover .group-hover\:text-teamwork-green {
+  color: #d5e0d2;
+}
+
+.hover\:text-teamwork-green:hover {
+  color: #f3f2ee;
+}
+
+a.text-teamwork-green {
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.7s ease both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

@@ -43,7 +43,7 @@ function BrandChips({ brands }: { brands: Brand[] }) {
           href={brand.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="px-4 py-2 bg-light-bg border border-light-border rounded-full text-sm font-semibold hover:border-teamwork-green hover:text-teamwork-green transition-all duration-200"
+          className="px-4 py-2 bg-graphite border border-light-border rounded-full text-sm font-semibold hover:border-teamwork-green hover:text-teamwork-green transition-all duration-200"
         >
           {brand.name}
         </a>
@@ -57,7 +57,7 @@ export default function MaterialsPage() {
     <>
       <RouteSchema crumbs={[{ name: 'Home', path: '/' }, { name: 'Materials', path: '/materials/' }]} />
       {/* Hero */}
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="heading-1 mb-6">
@@ -79,7 +79,7 @@ export default function MaterialsPage() {
       </section>
 
       {/* Architectural Asphalt Shingles */}
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
             <h2 className="heading-2 mb-4 text-center">Architectural Asphalt Shingles</h2>
@@ -92,7 +92,7 @@ export default function MaterialsPage() {
       </section>
 
       {/* Synthetic Slate/Shake */}
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
             <h2 className="heading-2 mb-4 text-center">Synthetic Slate & Shake</h2>
@@ -105,7 +105,7 @@ export default function MaterialsPage() {
       </section>
 
       {/* Concrete Tile */}
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
             <h2 className="heading-2 mb-4 text-center">Concrete Tile</h2>
@@ -118,7 +118,7 @@ export default function MaterialsPage() {
       </section>
 
       {/* Low-Slope Membranes */}
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
             <h2 className="heading-2 mb-4 text-center">Low-Slope Membranes</h2>
@@ -131,7 +131,7 @@ export default function MaterialsPage() {
       </section>
 
       {/* How We Help You Choose */}
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
             <h2 className="heading-2 mb-12 text-center">How We Help You Choose</h2>
@@ -166,7 +166,7 @@ export default function MaterialsPage() {
       </section>
 
       {/* Disclaimer */}
-      <section className="py-8 bg-light-bg">
+      <section className="py-8 bg-graphite">
         <div className="container-custom">
           <p className="text-xs text-text-muted text-center max-w-4xl mx-auto">
             Brand names and trademarks are the property of their respective owners. Teamwork Roofing Services LLC is an independent contractor and is not affiliated with or endorsed by these manufacturers.

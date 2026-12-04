@@ -66,14 +66,14 @@ function linkKnownPhrases(answer: string) {
 
 export function FaqList({ faqs }: { faqs: Faq[] }) {
   return (
-    <section className="section-padding bg-light-bg">
+    <section className="section-padding border-t border-line">
       <div className="container-custom max-w-3xl">
         <h2 className="heading-2 mb-8">Questions homeowners ask</h2>
-        <div className="space-y-3">
+        <div className="border-t border-line">
           {faqs.map((faq) => (
-            <details key={faq.q} className="card group" open>
-              <summary className="font-semibold cursor-pointer">{faq.q}</summary>
-              <p className="text-text-secondary mt-3">{linkKnownPhrases(faq.a)}</p>
+            <details key={faq.q} className="group border-b border-line py-4" open>
+              <summary className="cursor-pointer font-medium text-paper">{faq.q}</summary>
+              <p className="mt-3 text-steel">{linkKnownPhrases(faq.a)}</p>
             </details>
           ))}
         </div>
@@ -110,18 +110,19 @@ export function PageCta({
 
 export function AreasWeServe() {
   return (
-    <section className="section-padding bg-white">
+    <section className="section-padding border-t border-line">
       <div className="container-custom">
-        <h2 className="heading-2 mb-6 text-center">Areas we serve</h2>
-        <ul className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
+        <h2 className="heading-2 mb-6">Areas we serve</h2>
+        <ul className="grid border-t border-line sm:grid-cols-2">
           {SERVED_CITIES.map((city) => (
-            <li key={city.name}>
+            <li key={city.name} className="border-b border-line">
               {city.href ? (
-                <Link href={city.href} className="px-4 py-2 rounded-full border border-light-border hover:border-teamwork-green hover:text-teamwork-green">
+                <Link href={city.href} className="flex items-center justify-between py-3 text-paper hover:text-steel">
                   {city.name}
+                  <span aria-hidden="true">→</span>
                 </Link>
               ) : (
-                <span className="px-4 py-2 rounded-full border border-light-border text-text-secondary">{city.name}</span>
+                <span className="block py-3 text-steel">{city.name}</span>
               )}
             </li>
           ))}
@@ -133,20 +134,22 @@ export function AreasWeServe() {
 
 export function ServicesInCity({ city }: { city: string }) {
   return (
-    <section className="section-padding bg-white">
+    <section className="section-padding border-t border-line">
       <div className="container-custom">
-        <h2 className="heading-2 mb-6 text-center">Services in {city}</h2>
-        <ul className="flex flex-wrap justify-center gap-3">
+        <h2 className="heading-2 mb-6">Services in {city}</h2>
+        <ul className="border-t border-line">
           {SERVICE_LINKS.map((service) => (
-            <li key={service.href}>
-              <Link href={service.href} className="px-4 py-2 rounded-full border border-light-border hover:border-teamwork-green hover:text-teamwork-green">
+            <li key={service.href} className="border-b border-line">
+              <Link href={service.href} className="flex items-center justify-between py-3 text-paper hover:text-steel">
                 {service.name}
+                <span aria-hidden="true">→</span>
               </Link>
             </li>
           ))}
-          <li>
-            <Link href="/storm/" className="px-4 py-2 rounded-full border border-light-border hover:border-teamwork-green hover:text-teamwork-green">
+          <li className="border-b border-line">
+            <Link href="/storm/" className="flex items-center justify-between py-3 text-paper hover:text-steel">
               Storm damage
+              <span aria-hidden="true">→</span>
             </Link>
           </li>
         </ul>

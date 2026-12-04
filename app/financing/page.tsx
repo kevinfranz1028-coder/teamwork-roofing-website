@@ -13,7 +13,7 @@ export default function FinancingPage() {
   return (
     <>
       <RouteSchema crumbs={[{ name: 'Home', path: '/' }, { name: 'Financing', path: '/financing/' }]} />
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom">
           <div className="text-center mb-16 max-w-3xl mx-auto">
             <FiDollarSign className="w-16 h-16 text-teamwork-green mx-auto mb-6" />
@@ -54,32 +54,32 @@ export default function FinancingPage() {
               </div>
             </div>
 
-            <div className="group card bg-gradient-to-br from-teamwork-green to-green-700 hover:shadow-2xl hover:scale-105 transition-all duration-300">
+            <div className="group card">
               <h3 className="heading-4 mb-4 text-center">What Financing Helps With</h3>
               <ul className="space-y-3">
                 <li className="flex items-center space-x-2 group/item hover:translate-x-1 transition-transform duration-200">
-                  <FiCheckCircle className="w-5 h-5 text-green-200 flex-shrink-0 group-hover/item:scale-110 transition-transform" />
-                  <span className="text-green-100">Roof Replacement</span>
+                  <FiCheckCircle className="w-5 h-5 text-steel flex-shrink-0 group-hover/item:scale-110 transition-transform" />
+                  <span className="text-paper">Roof Replacement</span>
                 </li>
                 <li className="flex items-center space-x-2 group/item hover:translate-x-1 transition-transform duration-200">
-                  <FiCheckCircle className="w-5 h-5 text-green-200 flex-shrink-0 group-hover/item:scale-110 transition-transform" />
-                  <span className="text-green-100">Storm Damage Repairs</span>
+                  <FiCheckCircle className="w-5 h-5 text-steel flex-shrink-0 group-hover/item:scale-110 transition-transform" />
+                  <span className="text-paper">Storm Damage Repairs</span>
                 </li>
                 <li className="flex items-center space-x-2 group/item hover:translate-x-1 transition-transform duration-200">
-                  <FiCheckCircle className="w-5 h-5 text-green-200 flex-shrink-0 group-hover/item:scale-110 transition-transform" />
-                  <span className="text-green-100">Window Replacement</span>
+                  <FiCheckCircle className="w-5 h-5 text-steel flex-shrink-0 group-hover/item:scale-110 transition-transform" />
+                  <span className="text-paper">Window Replacement</span>
                 </li>
                 <li className="flex items-center space-x-2 group/item hover:translate-x-1 transition-transform duration-200">
-                  <FiCheckCircle className="w-5 h-5 text-green-200 flex-shrink-0 group-hover/item:scale-110 transition-transform" />
-                  <span className="text-green-100">Siding Installation</span>
+                  <FiCheckCircle className="w-5 h-5 text-steel flex-shrink-0 group-hover/item:scale-110 transition-transform" />
+                  <span className="text-paper">Siding Installation</span>
                 </li>
                 <li className="flex items-center space-x-2 group/item hover:translate-x-1 transition-transform duration-200">
-                  <FiCheckCircle className="w-5 h-5 text-green-200 flex-shrink-0 group-hover/item:scale-110 transition-transform" />
-                  <span className="text-green-100">Gutter Systems</span>
+                  <FiCheckCircle className="w-5 h-5 text-steel flex-shrink-0 group-hover/item:scale-110 transition-transform" />
+                  <span className="text-paper">Gutter Systems</span>
                 </li>
                 <li className="flex items-center space-x-2 group/item hover:translate-x-1 transition-transform duration-200">
-                  <FiCheckCircle className="w-5 h-5 text-green-200 flex-shrink-0 group-hover/item:scale-110 transition-transform" />
-                  <span className="text-green-100">Full Exterior Upgrades</span>
+                  <FiCheckCircle className="w-5 h-5 text-steel flex-shrink-0 group-hover/item:scale-110 transition-transform" />
+                  <span className="text-paper">Full Exterior Upgrades</span>
                 </li>
               </ul>
             </div>

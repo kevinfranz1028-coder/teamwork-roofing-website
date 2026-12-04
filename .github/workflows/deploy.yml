@@ -1,17 +1,20 @@
-name: Deploy to Cloudflare Pages
+name: Build
+
+# Production and preview deploys are done by the Cloudflare Pages Git integration.
+# This workflow used to call cloudflare/pages-action@v1, but that action
+# repository no longer exists, so every main push failed at "Set up job"
+# before a build or a secret was used. Pages still deployed the site.
+# Do not add a second deploy here.
 
 on:
   push:
     branches:
       - main
+  pull_request:
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      deployments: write
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -19,7 +22,9 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          # sharp 0.35 requires Node 20.9 or newer. Node 18 installs the
+          # package but cannot load it, so the gallery check fails.
+          node-version: '20'
           cache: 'npm'
 
       - name: Install dependencies
@@ -27,12 +32,3 @@ jobs:
 
       - name: Build
         run: npm run build
-
-      - name: Deploy to Cloudflare Pages
-        uses: cloudflare/pages-action@v1
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: teamwork-roofing
-          directory: out
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
