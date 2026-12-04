@@ -22,6 +22,8 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
+          # sharp 0.35 requires Node 20.9 or newer. Node 18 installs the
+          # package but cannot load it, so the gallery check fails.
           node-version: '20'
           cache: 'npm'
 
