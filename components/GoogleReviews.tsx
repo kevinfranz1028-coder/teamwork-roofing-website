@@ -38,34 +38,6 @@ function isPublicReviews(value: unknown): value is PublicReviews {
   return body.available === true && Array.isArray(body.reviews)
 }
 
-function Stars({ rating }: { rating: number }) {
-  const clamped = Math.max(0, Math.min(5, rating))
-  const label = `${clamped} out of 5 stars`
-  return (
-    <span className="inline-flex items-center gap-0.5" role="img" aria-label={label}>
-      {Array.from({ length: 5 }, (_, index) => {
-        const fill = Math.max(0, Math.min(1, clamped - index))
-        return (
-          <span key={index} className="relative inline-block w-5 h-5" aria-hidden="true">
-            <StarGlyph className="text-gray-300" />
-            <span className="absolute inset-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
-              <StarGlyph className="text-[#C8960C]" />
-            </span>
-          </span>
-        )
-      })}
-    </span>
-  )
-}
-
-function StarGlyph({ className }: { className: string }) {
-  return (
-    <svg viewBox="0 0 20 20" className={`w-5 h-5 ${className}`} fill="currentColor">
-      <path d="M10 1.7l2.16 4.38 4.83.7-3.5 3.41.83 4.81L10 12.7l-4.32 2.3.83-4.81-3.5-3.41 4.83-.7L10 1.7z" />
-    </svg>
-  )
-}
-
 function initials(name: string) {
   const letters = name
     .trim()
@@ -124,11 +96,6 @@ function ReviewCard({ review }: { review: PublicReview }) {
       ) : (
         identity
       )}
-      {typeof review.rating === 'number' ? (
-        <div className="mt-4">
-          <Stars rating={review.rating} />
-        </div>
-      ) : null}
       {review.text ? (
         <p className="mt-3 text-text-primary leading-relaxed whitespace-pre-wrap break-words">{review.text}</p>
       ) : null}
@@ -172,36 +139,20 @@ function ReviewsSection({
   max: number
   compact: boolean
 }) {
-  const showRating = Boolean(
-    data &&
-    typeof data.rating === 'number' &&
-    typeof data.totalCount === 'number' &&
-    data.totalCount >= 5
-  )
   const reviews = !compact && data ? data.reviews.slice(0, max) : []
   const mapsUrl = data?.mapsUrl || MAPS_LINK
 
   return (
-    <section className="section-padding bg-white scroll-mt-24" aria-label="Customer reviews from Google">
+    <section className="section-padding scroll-mt-24 border-t border-line" aria-label="Customer reviews from Google">
       <div className="container-custom">
         {heading ? (
-          <h2 className="heading-2 mb-8 text-center">{heading}</h2>
+          <h2 className="heading-2 mb-8">{heading}</h2>
         ) : null}
 
-        {showRating && data && typeof data.rating === 'number' ? (
-          <div className="flex flex-col items-center gap-3 mb-10">
-            <p className="text-5xl font-bold text-teamwork-green leading-none" style={{ fontFamily: 'Oswald, Arial, Helvetica, sans-serif' }}>
-              {data.rating.toFixed(1)}
-            </p>
-            <Stars rating={data.rating} />
-            <p className="text-text-secondary">{data.totalCount?.toLocaleString('en-US')} reviews</p>
-          </div>
-        ) : null}
-
-        <p className="text-center text-sm text-text-secondary mb-8" translate="no">Reviews from Google</p>
+        <p className="mb-8 text-sm text-steel" translate="no">Reviews from Google</p>
 
         {reviews.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          <div className="max-w-3xl border-t border-line">
             {reviews.map((review, index) => (
               <ReviewCard key={`${review.authorName}-${review.relativeTime}-${index}`} review={review} />
             ))}

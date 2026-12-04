@@ -6,190 +6,127 @@ import { PHONE_DISPLAY, PHONE_TEL, REVIEW_URL } from '@/lib/schema'
 
 export default function Footer() {
   return (
-    <footer className="bg-light-surface border-t border-light-border">
+    <footer className="border-t border-line bg-graphite">
       <div className="container-custom section-padding">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
-          {/* Company Info */}
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-5">
           <div>
-            <Link href="/" className="inline-block mb-4">
+            <Link href="/" className="mb-4 inline-flex items-center gap-3">
               <Image
-                src="/teamwork-roofing-logo.png"
+                src="/brand/teamwork-logo-metallic.png"
                 alt="Teamwork Roofing Services"
-                width={250}
-                height={194}
-                className="h-14 w-auto"
+                width={320}
+                height={320}
+                className="h-12 w-12 object-contain"
               />
             </Link>
-            <p className="text-text-secondary mb-4">
+            <p className="mb-4 text-steel">
               Built on Teamwork. Backed by Trust.
             </p>
-            <div className="space-y-2 text-text-secondary">
+            <div className="space-y-2 text-steel">
               <p>8595 College Blvd</p>
               <p>Suite 150-J</p>
               <p>Overland Park, KS 66210</p>
               <p>
-                <a href={PHONE_TEL} className="hover:text-teamwork-green transition-colors">
+                <a href={PHONE_TEL} className="text-paper hover:text-steel">
                   {PHONE_DISPLAY}
                 </a>
               </p>
               <p className="text-sm">Kansas licensed roofing contractor, license #26-004886</p>
+              <p className="text-sm">Licensed and insured</p>
               <p>
-                <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer" className="hover:text-teamwork-green transition-colors">
+                <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer" className="hover:text-paper">
                   Leave us a Google review
                 </a>
               </p>
             </div>
-            <div className="flex space-x-4 mt-4">
-              <a href="#" className="text-text-secondary hover:text-teamwork-green transition-colors">
-                <FiFacebook className="w-5 h-5" />
+            <div className="mt-4 flex space-x-4">
+              <a href="#" className="text-steel hover:text-paper" aria-label="Facebook">
+                <FiFacebook className="h-5 w-5" />
               </a>
-              <a href="#" className="text-text-secondary hover:text-teamwork-green transition-colors">
-                <FiInstagram className="w-5 h-5" />
+              <a href="#" className="text-steel hover:text-paper" aria-label="Instagram">
+                <FiInstagram className="h-5 w-5" />
               </a>
-              <a href="#" className="text-text-secondary hover:text-teamwork-green transition-colors">
-                <FiLinkedin className="w-5 h-5" />
+              <a href="#" className="text-steel hover:text-paper" aria-label="LinkedIn">
+                <FiLinkedin className="h-5 w-5" />
               </a>
             </div>
           </div>
 
-          {/* Services */}
           <div>
-            <h4 className="font-semibold mb-4">Services</h4>
+            <h2 className="label mb-4">Services</h2>
             <ul className="space-y-2">
-              <li>
-                <Link href="/services/roof-replacement/" className="text-text-secondary hover:text-teamwork-green transition-colors">
-                  Roof Replacement
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/roof-repair/" className="text-text-secondary hover:text-teamwork-green transition-colors">
-                  Roof Repair
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/gutters/" className="text-text-secondary hover:text-teamwork-green transition-colors">
-                  Gutters
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/siding/" className="text-text-secondary hover:text-teamwork-green transition-colors">
-                  Siding
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/windows/" className="text-text-secondary hover:text-teamwork-green transition-colors">
-                  Windows
-                </Link>
-              </li>
-              <li>
-                <Link href="/storm/" className="text-text-secondary hover:text-teamwork-green transition-colors">
-                  Storm Damage Inspection
-                </Link>
-              </li>
+              <li><Link href="/services/roof-replacement/" className="text-steel hover:text-paper">Roof Replacement</Link></li>
+              <li><Link href="/services/roof-repair/" className="text-steel hover:text-paper">Roof Repair</Link></li>
+              <li><Link href="/services/gutters/" className="text-steel hover:text-paper">Gutters</Link></li>
+              <li><Link href="/services/siding/" className="text-steel hover:text-paper">Siding</Link></li>
+              <li><Link href="/services/windows/" className="text-steel hover:text-paper">Windows</Link></li>
+              <li><Link href="/storm/" className="text-steel hover:text-paper">Storm Damage Inspection</Link></li>
             </ul>
           </div>
 
-          {/* Company */}
           <div>
-            <h4 className="font-semibold mb-4">Company</h4>
+            <h2 className="label mb-4">Company</h2>
             <ul className="space-y-2">
-              <li>
-                <Link href="/about/" className="text-text-secondary hover:text-teamwork-green transition-colors">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/gallery/" className="text-text-secondary hover:text-teamwork-green transition-colors">
-                  Projects
-                </Link>
-              </li>
-              <li>
-                <Link href="/reviews/" className="text-text-secondary hover:text-teamwork-green transition-colors">
-                  Reviews
-                </Link>
-              </li>
-              <li>
-                <Link href="/materials/" className="text-text-secondary hover:text-teamwork-green transition-colors">
-                  Materials & Brands
-                </Link>
-              </li>
-              <li>
-                <Link href="/financing/" className="text-text-secondary hover:text-teamwork-green transition-colors">
-                  Financing
-                </Link>
-              </li>
-              <li>
-                <Link href="/warranty/" className="text-text-secondary hover:text-teamwork-green transition-colors">
-                  Warranty
-                </Link>
-              </li>
-              <li>
-                <Link href="/faq/" className="text-text-secondary hover:text-teamwork-green transition-colors">
-                  FAQ
-                </Link>
-              </li>
+              <li><Link href="/about/" className="text-steel hover:text-paper">About Us</Link></li>
+              <li><Link href="/gallery/" className="text-steel hover:text-paper">Projects</Link></li>
+              <li><Link href="/reviews/" className="text-steel hover:text-paper">Reviews</Link></li>
+              <li><Link href="/materials/" className="text-steel hover:text-paper">Materials & Brands</Link></li>
+              <li><Link href="/financing/" className="text-steel hover:text-paper">Financing</Link></li>
+              <li><Link href="/warranty/" className="text-steel hover:text-paper">Warranty</Link></li>
+              <li><Link href="/faq/" className="text-steel hover:text-paper">FAQ</Link></li>
             </ul>
           </div>
 
-          {/* Get Started */}
           <div>
-            <h4 className="font-semibold mb-4">Get Started</h4>
+            <h2 className="label mb-4">Get Started</h2>
             <ul className="space-y-2">
               <li>
-                <Link href="/inspect/" className="text-text-secondary hover:text-teamwork-green transition-colors">
+                <Link href="/inspect/" className="text-steel hover:text-paper">
                   Book Free Inspection
                 </Link>
               </li>
               <li>
-                <Link href="/contact/" className="text-text-secondary hover:text-teamwork-green transition-colors">
+                <Link href="/contact/" className="text-steel hover:text-paper">
                   Contact Us
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Service Areas */}
           <div>
-            <h4 className="font-semibold mb-4">Areas we serve</h4>
+            <h2 className="label mb-4">Areas we serve</h2>
             <ul className="space-y-2">
               {SERVED_CITIES.map((city) => (
                 <li key={city.name}>
                   {city.href ? (
-                    <Link href={city.href} className="text-text-secondary hover:text-teamwork-green transition-colors">
+                    <Link href={city.href} className="text-steel hover:text-paper">
                       {city.name}
                     </Link>
                   ) : (
-                    <span className="text-text-secondary">{city.name}</span>
+                    <span className="text-steel">{city.name}</span>
                   )}
                 </li>
               ))}
               <li className="mt-3">
-                <Link href="/service-areas/" className="text-teamwork-green hover:text-teamwork-green-dark transition-colors font-medium">
+                <Link href="/service-areas/" className="text-paper hover:text-steel">
                   View All Areas →
                 </Link>
               </li>
             </ul>
-            <div className="mt-6">
-              <p className="text-xs text-text-muted">
-                Serving the full Kansas City Metro — KCK, KCMO, Johnson County, and nearby areas
-              </p>
-            </div>
+            <p className="mt-6 text-xs text-steel-dim">
+              Serving the full Kansas City Metro — KCK, KCMO, Johnson County, and nearby areas
+            </p>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-light-border">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <p className="text-sm text-text-muted">
+        <div className="mt-12 border-t border-line pt-8">
+          <div className="flex flex-col items-center justify-between space-y-4 md:flex-row md:space-y-0">
+            <p className="text-sm text-steel-dim">
               &copy; {new Date().getFullYear()} Teamwork Roofing Services LLC. All rights reserved.
             </p>
             <div className="flex space-x-6 text-sm">
-              <Link href="/privacy/" className="text-text-muted hover:text-teamwork-green transition-colors">
-                Privacy Policy
-              </Link>
-              <Link href="/terms/" className="text-text-muted hover:text-teamwork-green transition-colors">
-                Terms of Service
-              </Link>
+              <Link href="/privacy/" className="text-steel-dim hover:text-paper">Privacy Policy</Link>
+              <Link href="/terms/" className="text-steel-dim hover:text-paper">Terms of Service</Link>
             </div>
           </div>
         </div>

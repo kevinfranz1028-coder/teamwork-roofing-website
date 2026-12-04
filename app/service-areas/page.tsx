@@ -29,7 +29,7 @@ export default function ServiceAreasPage() {
           { name: 'Service Areas', path: '/service-areas/' },
         ]}
       />
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h1 className="heading-1 mb-6">Service Areas — Kansas City Metro</h1>
           <p className="text-xl text-text-secondary mb-6">
@@ -41,7 +41,7 @@ export default function ServiceAreasPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom max-w-3xl space-y-8">
           {SERVED_CITIES.map((city) => (
             <article key={city.name}>

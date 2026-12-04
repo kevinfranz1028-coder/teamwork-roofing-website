@@ -10,7 +10,7 @@ export default function TermsPage() {
   return (
     <>
       <RouteSchema crumbs={[{ name: 'Home', path: '/' }, { name: 'Terms of Service', path: '/terms/' }]} />
-    <section className="section-padding bg-light-bg">
+    <section className="section-padding bg-graphite">
       <div className="container-custom max-w-4xl">
         <h1 className="heading-1 mb-8">Terms of Service</h1>
 

@@ -716,7 +716,7 @@ node scripts/process-gallery-images.js
 ### Round 2: Content & Trust
 
 5. **Fix "Certified Team" Language** (MEDIUM impact, LOW effort)
-   - Change to "licensed and insured" or "bonded"
+   - Change to "licensed and insured" 
    - Est: 30 minutes
 
 6. **Enhance Schema Markup** (MEDIUM impact, LOW effort)

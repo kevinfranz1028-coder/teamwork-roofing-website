@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import GoogleReviews from '@/components/GoogleReviews'
 import { FaqList, PageCta, PhoneLink, RouteSchema, ServicesInCity } from '@/components/SeoBlocks'
 import { withCanonical } from '@/lib/seo'
 import type { Faq } from '@/lib/schema'
@@ -30,7 +29,7 @@ export default function OverlandParkPage() {
     <>
       <RouteSchema crumbs={crumbs} faqs={faqs} cityName="Overland Park" pagePath="/overland-park-ks/" />
 
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h1 className="heading-1 mb-6">Roofing Contractor in Overland Park, KS</h1>
           <p className="text-lg text-text-secondary mb-8">
@@ -40,9 +39,8 @@ export default function OverlandParkPage() {
         </div>
       </section>
 
-      <GoogleReviews max={5} heading="What homeowners say on Google" />
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Roofing for Overland Park homes</h2>
           <p className="text-text-secondary">
@@ -51,7 +49,7 @@ export default function OverlandParkPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">What we do in Overland Park</h2>
           <ul className="space-y-3 text-text-secondary">
@@ -64,7 +62,7 @@ export default function OverlandParkPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Hail, wind, and what to do about it</h2>
           <p className="text-text-secondary">
@@ -73,7 +71,7 @@ export default function OverlandParkPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">How an inspection works</h2>
           <p className="text-text-secondary">
@@ -82,7 +80,7 @@ export default function OverlandParkPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">What clean-site practices means at your house</h2>
           <p className="text-text-secondary">
@@ -91,7 +89,7 @@ export default function OverlandParkPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Permits, warranty, and financing</h2>
           <p className="text-text-secondary">
@@ -100,7 +98,7 @@ export default function OverlandParkPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">See our work</h2>
           <p className="text-text-secondary">
@@ -109,7 +107,7 @@ export default function OverlandParkPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Serving the neighborhoods around us</h2>
           <p className="text-text-secondary">
@@ -118,7 +116,7 @@ export default function OverlandParkPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Licensed and local</h2>
           <p className="text-text-secondary">
@@ -129,8 +127,7 @@ export default function OverlandParkPage() {
 
       <ServicesInCity city="Overland Park" />
       <FaqList faqs={faqs} />
-      <GoogleReviews max={5} heading="What homeowners say on Google" />
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom">
           <PageCta title="Book an Overland Park inspection" primary="Book an Overland Park Roof Inspection" />
         </div>

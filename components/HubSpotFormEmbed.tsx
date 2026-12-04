@@ -79,8 +79,8 @@ export default function HubSpotFormEmbed({ formId, title, subtitle, onSubmit }: 
               const inputs = form.querySelectorAll('input[type="text"], input[type="tel"], input[type="email"], textarea, select')
               inputs.forEach((input: HTMLElement) => {
                 input.classList.add(
-                  'w-full', 'px-4', 'py-3', 'bg-light-bg', 'border', 'border-light-border',
-                  'rounded-lg', 'focus:border-teamwork-green', 'focus:ring-2',
+                  'w-full', 'px-4', 'py-3', 'bg-paper', 'text-graphite', 'border', 'border-light-border',
+                  'rounded-none', 'focus:border-teamwork-green', 'focus:ring-2',
                   'focus:ring-teamwork-green/20', 'focus:outline-none', 'transition-all', 'duration-200'
                 )
               })

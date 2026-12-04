@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import GoogleReviews from '@/components/GoogleReviews'
 import { AreasWeServe, FaqList, PageCta, PhoneLink, RouteSchema } from '@/components/SeoBlocks'
 import { withCanonical } from '@/lib/seo'
 import type { Faq } from '@/lib/schema'
@@ -47,7 +46,7 @@ export default function RoofReplacementPage() {
     <>
       <RouteSchema crumbs={crumbs} faqs={faqs} serviceType="Roof replacement" pagePath="/services/roof-replacement/" />
 
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h1 className="heading-1 mb-6">Roof Replacement in Overland Park and the Kansas City Metro</h1>
           <p className="text-lg text-text-secondary mb-8">
@@ -57,7 +56,7 @@ export default function RoofReplacementPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">How we decide whether you need a new roof</h2>
           <p className="text-text-secondary mb-4">
@@ -77,7 +76,7 @@ export default function RoofReplacementPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">What a Teamwork roof replacement includes</h2>
           <p className="text-text-secondary mb-4">Every project is scoped in writing, but the core of a replacement looks like this:</p>
@@ -94,7 +93,7 @@ export default function RoofReplacementPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Materials we install</h2>
           <p className="text-text-secondary">
@@ -103,7 +102,7 @@ export default function RoofReplacementPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Pricing: what drives the number</h2>
           <p className="text-text-secondary mb-4">We do not quote prices without seeing the roof. These are the factors that move a replacement estimate:</p>
@@ -121,7 +120,7 @@ export default function RoofReplacementPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Roof replacement after storm damage</h2>
           <p className="text-text-secondary">
@@ -130,7 +129,7 @@ export default function RoofReplacementPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Backed by a lifetime workmanship warranty</h2>
           <p className="text-text-secondary">
@@ -139,7 +138,7 @@ export default function RoofReplacementPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-raised">
         <div className="container-custom max-w-3xl">
           <h2 className="heading-2 mb-4">Where we replace roofs</h2>
           <p className="text-text-secondary">
@@ -150,8 +149,7 @@ export default function RoofReplacementPage() {
 
       <AreasWeServe />
       <FaqList faqs={faqs} />
-      <GoogleReviews max={5} heading="What homeowners say on Google" />
-      <section className="section-padding bg-light-bg">
+      <section className="section-padding bg-graphite">
         <div className="container-custom">
           <PageCta title="Book a roof inspection" primary="Book a Roof Inspection" secondary="Call (913) 277-9925" />
           <p className="text-center mt-4">

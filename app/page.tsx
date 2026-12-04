@@ -1,14 +1,11 @@
 import Link from 'next/link'
-import Image from 'next/image'
-import { FiHome, FiCloudRain, FiDroplet, FiLayers, FiSquare, FiCheckCircle, FiPhone, FiAward, FiShield, FiClock, FiCamera, FiArrowRight, FiTool, FiUsers, FiFileText } from 'react-icons/fi'
-import PromiseStrip from '@/components/PromiseStrip'
-import CTABand from '@/components/CTABand'
+import BeforeAfter from '@/components/BeforeAfter'
 import BrandsWeInstall from '@/components/BrandsWeInstall'
-import TrustBlock from '@/components/TrustBlock'
-import RecentWorkStrip from '@/components/RecentWorkStrip'
-import HomeHero from '@/components/HomeHero'
-import GoogleReviews from '@/components/GoogleReviews'
-
+import CTABand from '@/components/CTABand'
+import ServiceIndex from '@/components/ServiceIndex'
+import WorkImage from '@/components/WorkImage'
+import { COMPARE_PAIRS, CREW_PHOTO, HERO } from '@/content/work'
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/schema'
 import { withCanonical } from '@/lib/seo'
 
 export const metadata = withCanonical('/', {
@@ -16,293 +13,184 @@ export const metadata = withCanonical('/', {
   description: 'Overland Park roofing company serving the Kansas City metro. Roof replacement, repair, hail inspections, gutters, and siding. Lifetime workmanship warranty.',
 })
 
+const steps = [
+  { n: '01', title: 'Contact', text: `Call ${PHONE_DISPLAY} or book online.` },
+  { n: '02', title: 'Same-week inspection', text: 'On your roof within the same week whenever we can.' },
+  { n: '03', title: 'Photo documentation', text: 'Every finding photographed, so you see what we see.' },
+  { n: '04', title: 'Clear options', text: 'A written scope: repair or replace, priced before work begins.' },
+  { n: '05', title: 'Expert installation', text: 'Installed, cleaned up, walked through with you.' },
+]
+
+const standards = [
+  { mark: 'A', title: 'Documented', text: 'Photographs and a written scope before any work begins.' },
+  { mark: 'B', title: 'Licensed and insured', text: 'Kansas license #26-004886.' },
+  { mark: 'C', title: 'Warrantied', text: 'Lifetime workmanship warranty on our installation.' },
+  { mark: 'D', title: 'Local', text: '8595 College Blvd, Suite 150-J, Overland Park.' },
+]
+
 export default function Home() {
-  const services = [
-    {
-      icon: FiHome,
-      title: 'Roof Replacement',
-      shortDesc: 'Complete systems',
-      frontDesc: 'Premium roof systems with expert installation',
-      backDesc: 'Full tear-off and replacement with manufacturer-grade materials. GAF, CertainTeed, Owens Corning, and more. Lifetime workmanship warranty.',
-      href: '/services/roof-replacement/'
-    },
-    {
-      icon: FiTool,
-      title: 'Roof Repair',
-      shortDesc: 'Fast repairs',
-      frontDesc: 'Reliable repairs that extend your roof\'s life',
-      backDesc: 'Storm damage, leaks, missing shingles, and aging roofs. Same-week service with photo documentation of all repairs.',
-      href: '/services/roof-repair/'
-    },
-    {
-      icon: FiCloudRain,
-      title: 'Storm Damage',
-      shortDesc: 'Full inspection',
-      frontDesc: 'Thorough inspection and documentation',
-      backDesc: 'Complete storm damage assessment with detailed photo reports. We document damage for your insurance claim and can be on-site during adjuster visits.',
-      href: '/storm/'
-    },
-    {
-      icon: FiDroplet,
-      title: 'Gutters',
-      shortDesc: 'Seamless systems',
-      frontDesc: 'Seamless gutters, guards, and repair',
-      backDesc: 'Custom-fitted seamless gutters, leaf guards, and downspout systems. Protect your foundation and landscaping.',
-      href: '/services/gutters/'
-    },
-    {
-      icon: FiLayers,
-      title: 'Siding',
-      shortDesc: 'Beautiful protection',
-      frontDesc: 'Durable siding that beautifies your home',
-      backDesc: 'Vinyl, fiber cement, and composite siding. Energy-efficient options with superior weather protection.',
-      href: '/services/siding/'
-    },
-    {
-      icon: FiSquare,
-      title: 'Windows',
-      shortDesc: 'Energy efficient',
-      frontDesc: 'Energy-efficient window replacements',
-      backDesc: 'Double and triple-pane windows that reduce energy bills. Professional installation with weatherproof sealing.',
-      href: '/services/windows/'
-    }
-  ]
-
-  const processSteps = [
-    {
-      number: '01',
-      icon: FiPhone,
-      title: 'Contact Us',
-      shortDesc: 'Same-day response',
-      frontDesc: 'Call, text, or book online',
-      backDesc: 'Reach us by phone, text, or our online booking form. We respond the same day and schedule your inspection within the week.'
-    },
-    {
-      number: '02',
-      icon: FiClock,
-      title: 'Same-Week Inspection',
-      shortDesc: 'We arrive fast',
-      frontDesc: 'Professional assessment',
-      backDesc: 'Our bonded team arrives within the week with all necessary equipment. We conduct a thorough inspection of your roof and exterior.'
-    },
-    {
-      number: '03',
-      icon: FiCamera,
-      title: 'Photo Documentation',
-      shortDesc: 'See what we see',
-      frontDesc: 'Complete transparency',
-      backDesc: 'Every inspection includes detailed photos and measurements. You receive a full report showing exactly what we found.'
-    },
-    {
-      number: '04',
-      icon: FiFileText,
-      title: 'Clear Options',
-      shortDesc: 'Honest pricing',
-      frontDesc: 'No pressure guidance',
-      backDesc: 'We present multiple options with transparent pricing. No hidden fees, no pressure tactics—just honest advice.'
-    },
-    {
-      number: '05',
-      icon: FiShield,
-      title: 'Expert Installation',
-      shortDesc: 'Warranty backed',
-      frontDesc: 'Professional execution',
-      backDesc: 'Skilled installation with daily cleanup and magnetic sweeps. Site left spotless with full warranty protection.'
-    }
-  ]
-
   return (
     <>
-      <HomeHero />
-      <section className="bg-white border-b border-light-border">
-        <ul className="container-custom flex flex-wrap justify-center gap-x-6 gap-y-2 py-4 text-sm text-text-secondary">
+      <section className="border-b border-line">
+        <div className="grid lg:grid-cols-12">
+          <div className="rise flex flex-col justify-center border-line px-4 py-14 sm:px-6 lg:col-span-5 lg:border-r lg:px-10 lg:py-20">
+            <p className="label mb-6">Kansas City Metro — Exterior Systems</p>
+            <h1 className="font-display text-[clamp(3rem,5.2vw,4.75rem)] font-medium leading-[0.92] tracking-[-0.045em] text-paper">
+              Precision,<br />from deck<br />to ridge.
+            </h1>
+            <p className="mt-8 max-w-md text-base leading-relaxed text-steel md:text-lg">
+              Roofing, gutters, and siding for Overland Park and the Kansas City metro. Roof replacement, repair, gutters, siding, and windows. Inspected the same week, documented in photos, scoped in writing.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link href="/inspect/" className="text-sm text-paper underline decoration-[#1A6B28] underline-offset-4">
+                Book Free Inspection
+              </Link>
+              <a href={PHONE_TEL} className="text-sm text-steel hover:text-paper">
+                {PHONE_DISPLAY}
+              </a>
+            </div>
+          </div>
+
+          <figure className="relative min-h-[22rem] lg:col-span-7 lg:min-h-[36rem]">
+            <WorkImage
+              photo={HERO.garage}
+              priority
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
+            />
+            <figcaption className="label absolute right-4 top-4 z-10 bg-graphite/80 px-2.5 py-1.5">
+              Fig. 01 — Olathe, KS · Exterior refresh
+            </figcaption>
+          </figure>
+        </div>
+
+        <div className="grid border-t border-line sm:grid-cols-3">
+          {[
+            { photo: HERO.entry, caption: 'Fig. 01b — Olathe, KS · Entry' },
+            { photo: HERO.side, caption: 'Fig. 01c — Olathe, KS · Side' },
+            { photo: HERO.front, caption: 'Fig. 01d — Olathe, KS · Roof' },
+          ].map((frame) => (
+            <figure key={frame.caption} className="border-b border-line sm:border-b-0 sm:border-r sm:last:border-r-0">
+              <WorkImage photo={frame.photo} className="aspect-[4/5] w-full object-cover sm:aspect-[4/3]" sizes="(max-width: 640px) 100vw, 33vw" />
+              <figcaption className="label px-4 py-3">{frame.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-b border-line">
+        <ul className="container-custom flex flex-wrap gap-x-8 gap-y-2 py-4 text-sm text-steel">
           <li>Lifetime workmanship warranty</li>
           <li>Kansas licensed #26-004886</li>
+          <li>Licensed and insured</li>
           <li>Same-week inspections</li>
         </ul>
       </section>
-      <GoogleReviews max={5} heading="What homeowners say on Google" />
 
-
-      {/* Services Grid with Flip Cards */}
-      <section className="section-padding bg-white">
+      <section className="section-padding">
         <div className="container-custom">
-          <div className="max-w-3xl mx-auto text-center mb-16">
-            <h2 className="heading-2 mb-4">Complete Roofing & Exterior Services</h2>
-            <p className="text-lg text-text-secondary">
-              From emergency repairs to full replacements, we protect Kansas City homes with quality workmanship and honest pricing.
-            </p>
+          <div className="mb-12 max-w-3xl">
+            <p className="label mb-4">§ 01 — The trades</p>
+            <h2 className="heading-2">Six trades. One accountable crew.</h2>
           </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {services.map((service, index) => {
-              const Icon = service.icon
-              return (
-                <div key={index} className="group [perspective:1000px] h-[280px]">
-                  <div className="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
-                    {/* Front of Card */}
-                    <div className="absolute inset-0 [backface-visibility:hidden]">
-                      <div className="h-full bg-white border border-gray-200 rounded-xl p-6 flex flex-col justify-between shadow-md hover:shadow-xl transition-shadow">
-                        <div>
-                          <div className="w-14 h-14 rounded-xl bg-teamwork-green/10 flex items-center justify-center mb-4">
-                            <Icon className="w-7 h-7 text-teamwork-green" />
-                          </div>
-                          <h3 className="text-xl font-semibold mb-2">{service.title}</h3>
-                          <p className="text-text-secondary leading-relaxed">{service.frontDesc}</p>
-                        </div>
-                        <div className="text-teamwork-green text-sm font-medium flex items-center mt-4">
-                          <span>Hover to learn more</span>
-                          <FiArrowRight className="ml-2 w-4 h-4" />
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Back of Card */}
-                    <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]">
-                      <div className="h-full bg-teamwork-green text-white rounded-xl p-6 flex flex-col justify-between shadow-xl">
-                        <div>
-                          <div className="w-14 h-14 rounded-xl bg-white/20 flex items-center justify-center mb-4">
-                            <Icon className="w-7 h-7 text-white" />
-                          </div>
-                          <h3 className="text-xl font-bold mb-3">{service.title}</h3>
-                          <p className="text-white/90 text-sm leading-relaxed">{service.backDesc}</p>
-                        </div>
-                        <Link
-                          href={service.href}
-                          className="inline-flex items-center justify-center px-6 py-3 bg-white text-teamwork-green font-semibold rounded-lg hover:bg-gray-100 transition-colors mt-4"
-                        >
-                          Learn More
-                          <FiArrowRight className="ml-2 w-4 h-4" />
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-
-          <div className="text-center mt-12">
-            <Link href="/service-areas/" className="inline-flex items-center text-teamwork-green hover:text-teamwork-green-dark font-medium">
-              View All Service Areas <FiArrowRight className="ml-2 w-5 h-5" />
-            </Link>
-          </div>
+          <ServiceIndex />
         </div>
       </section>
 
-      {/* Process Timeline with Flip Cards */}
-      <section className="py-16 bg-gray-50">
+      <section className="section-padding border-t border-line">
         <div className="container-custom">
-          <div className="max-w-3xl mx-auto text-center mb-10">
-            <h2 className="heading-2 mb-3">How It Works</h2>
-            <p className="text-text-secondary">
-              Five simple steps from first contact to warranty activation. Hover over each step to see details.
-            </p>
+          <p className="label mb-4">§ 02 — How it works</p>
+          <h2 className="heading-2 max-w-3xl">A five-step sequence. Documented at every stage.</h2>
+          <ol className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+            {steps.map((step) => (
+              <li key={step.n} className="bg-graphite p-4 md:p-5">
+                <span className="numeral block" aria-hidden="true">{step.n}</span>
+                <h3 className="mt-6 font-medium text-paper">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-steel">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section-padding border-t border-line">
+        <div className="container-custom grid items-start gap-12 lg:grid-cols-12">
+          <figure className="lg:col-span-6">
+            <WorkImage
+              photo={CREW_PHOTO}
+              className="aspect-[4/3] w-full object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+            <figcaption className="label mt-3">Fig. 03 — Olathe, KS · Installation</figcaption>
+          </figure>
+          <div className="lg:col-span-6">
+            <p className="label mb-4">§ 03 — Why Teamwork</p>
+            <h2 className="heading-2">Built to a standard you can check.</h2>
+            <ol className="mt-8 border-t border-line">
+              {standards.map((item) => (
+                <li key={item.mark} className="grid grid-cols-[auto_1fr] gap-4 border-b border-line py-5">
+                  <span className="label">{item.mark}</span>
+                  <span>
+                    <span className="block text-lg text-paper">{item.title}</span>
+                    <span className="mt-1 block text-sm text-steel">{item.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
+        </div>
+        <BrandsWeInstall variant="rule" />
+      </section>
 
-          <div className="max-w-4xl mx-auto relative">
-            {/* Timeline Line */}
-            <div className="hidden lg:block absolute left-1/2 top-0 transform -translate-x-1/2 h-full w-0.5 bg-gradient-to-b from-teamwork-green via-teamwork-green to-transparent"></div>
-
-            <div className="space-y-4">
-              {processSteps.map((step, index) => {
-                const Icon = step.icon
-                const isEven = index % 2 === 0
-
-                return (
-                  <div key={index} className={`flex items-center ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-4`}>
-                    {/* Content - Flip Card */}
-                    <div className="flex-1 group [perspective:1000px]">
-                      <div className="relative w-full h-[160px] transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
-                        {/* Front */}
-                        <div className="absolute inset-0 [backface-visibility:hidden]">
-                          <div className="h-full bg-white rounded-lg p-4 shadow-md border border-gray-200 hover:border-teamwork-green transition-colors">
-                            <div className="flex items-start gap-3 h-full">
-                              <div className="w-10 h-10 rounded-lg bg-teamwork-green flex items-center justify-center flex-shrink-0">
-                                <Icon className="w-5 h-5 text-white" />
-                              </div>
-                              <div className="flex-1">
-                                <div className="flex items-baseline gap-2 mb-1">
-                                  <span className="text-xs font-bold text-teamwork-green tracking-wider">{step.number}</span>
-                                  <h3 className="text-lg font-bold">{step.title}</h3>
-                                </div>
-                                <p className="text-text-secondary text-sm mb-2">{step.frontDesc}</p>
-                                <p className="text-xs text-teamwork-green font-medium">Hover for details →</p>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Back */}
-                        <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]">
-                          <div className="h-full bg-gradient-to-br from-teamwork-green to-teamwork-green-dark text-white rounded-lg p-4 shadow-xl flex flex-col justify-between">
-                            <div>
-                              <div className="flex items-center gap-2 mb-2">
-                                <div className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center">
-                                  <Icon className="w-4 h-4 text-white" />
-                                </div>
-                                <span className="text-xs font-bold tracking-wider opacity-80">{step.number}</span>
-                              </div>
-                              <h3 className="text-lg font-bold mb-2">{step.title}</h3>
-                              <p className="text-white/95 text-sm leading-relaxed">{step.backDesc}</p>
-                            </div>
-                            <div className="mt-2 pt-2 border-t border-white/20">
-                              <p className="text-xs text-white/70">{step.shortDesc}</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Center Number Badge */}
-                    <div className="hidden lg:flex flex-shrink-0 w-12 h-12 rounded-full bg-teamwork-green text-white items-center justify-center font-bold text-lg shadow-lg border-4 border-gray-50 z-10">
-                      {index + 1}
-                    </div>
-
-                    {/* Spacer for alternating layout */}
-                    <div className="hidden lg:block flex-1"></div>
-                  </div>
-                )
-              })}
+      <section className="section-padding border-t border-line" aria-labelledby="before-after-heading">
+        <div className="container-custom">
+          <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="label mb-4">§ 04 — Recent work</p>
+              <h2 id="before-after-heading" className="heading-2">Before / After.</h2>
             </div>
+            <p className="max-w-sm text-sm text-steel">
+              Drag the handle, or use the arrow keys. Before frames stay labeled as before.
+            </p>
           </div>
+          <BeforeAfter pairs={COMPARE_PAIRS} labelledBy="before-after-heading" />
+          <p className="mt-8">
+            <Link href="/gallery/" className="text-sm text-paper underline decoration-[#1A6B28] underline-offset-4">
+              View the project gallery
+            </Link>
+          </p>
         </div>
       </section>
 
-      {/* Trust & Quality */}
-      <section className="section-padding bg-white">
+      <section className="section-padding border-t border-line">
         <div className="container-custom">
-          <div className="max-w-3xl mx-auto text-center mb-16">
-            <h2 className="heading-2 mb-4">Why Choose Teamwork Roofing</h2>
-            <p className="text-lg text-text-secondary">Bonded, warranted, and local</p>
-          </div>
-
-          <TrustBlock />
-        </div>
-      </section>
-
-      <BrandsWeInstall variant="full" />
-
-      <RecentWorkStrip />
-
-      <section className="section-padding bg-white">
-        <div className="container-custom">
-          <h2 className="heading-2 mb-6 text-center">Areas we serve</h2>
-          <ul className="flex flex-wrap justify-center gap-3">
-            <li><Link href="/overland-park-ks/" className="text-teamwork-green hover:underline">Overland Park</Link></li>
-            <li><Link href="/olathe-ks/" className="text-teamwork-green hover:underline">Olathe</Link></li>
-            <li><Link href="/lenexa-ks/" className="text-teamwork-green hover:underline">Lenexa</Link></li>
-            <li><Link href="/leawood-ks/" className="text-teamwork-green hover:underline">Leawood</Link></li>
-            <li><span>Shawnee</span></li>
-            <li><span>Kansas City, KS</span></li>
-            <li><span>Kansas City, MO</span></li>
-            <li><span>Lee&apos;s Summit</span></li>
-            <li><Link href="/service-areas/" className="text-teamwork-green hover:underline">All service areas</Link></li>
+          <h2 className="heading-2 mb-8">Areas we serve</h2>
+          <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { name: 'Overland Park', href: '/overland-park-ks/' },
+              { name: 'Olathe', href: '/olathe-ks/' },
+              { name: 'Lenexa', href: '/lenexa-ks/' },
+              { name: 'Leawood', href: '/leawood-ks/' },
+              { name: 'Shawnee' },
+              { name: 'Kansas City, KS' },
+              { name: 'Kansas City, MO' },
+              { name: "Lee's Summit" },
+              { name: 'All service areas', href: '/service-areas/' },
+            ].map((area) => (
+              <li key={area.name} className="bg-graphite">
+                {area.href ? (
+                  <Link href={area.href} className="flex items-center justify-between px-4 py-4 text-paper hover:text-steel">
+                    {area.name}
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                ) : (
+                  <span className="block px-4 py-4 text-steel">{area.name}</span>
+                )}
+              </li>
+            ))}
           </ul>
         </div>
       </section>
-
-      <GoogleReviews max={5} heading="What homeowners say on Google" />
 
       <CTABand title="Ready to Protect Your Home?" subtitle="Same-week inspections available. Book online or call now." />
     </>

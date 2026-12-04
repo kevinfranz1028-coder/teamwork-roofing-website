@@ -1,254 +1,189 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { FiMenu, FiX, FiPhone, FiChevronDown, FiMapPin } from 'react-icons/fi'
+import { FiChevronDown, FiMenu, FiX } from 'react-icons/fi'
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/schema'
+
+const serviceLinks = [
+  { href: '/services/', label: 'All Services' },
+  { href: '/services/roof-replacement/', label: 'Roof Replacement' },
+  { href: '/services/roof-repair/', label: 'Roof Repair' },
+  { href: '/services/gutters/', label: 'Gutters' },
+  { href: '/services/siding/', label: 'Siding' },
+  { href: '/services/windows/', label: 'Windows' },
+  { href: '/storm/', label: 'Storm Damage' },
+]
+
+const areaLinks = [
+  { href: '/overland-park-ks/', label: 'Overland Park' },
+  { href: '/olathe-ks/', label: 'Olathe' },
+  { href: '/lenexa-ks/', label: 'Lenexa' },
+  { href: '/leawood-ks/', label: 'Leawood' },
+  { href: '/service-areas/', label: 'All service areas' },
+]
 
 export default function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [servicesOpen, setServicesOpen] = useState(false)
+  const [areasOpen, setAreasOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
+    document.body.style.overflow = mobileOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
     }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [mobileOpen])
+
+  const close = () => setMobileOpen(false)
 
   return (
-    <header className={`sticky top-0 z-50 transition-all duration-300 ${
-      scrolled
-        ? 'bg-white/98 backdrop-blur-md shadow-lg'
-        : 'bg-white/95 backdrop-blur-sm shadow-sm'
-    }`}>
+    <header className="sticky top-0 z-50 border-b border-line bg-graphite/95 backdrop-blur-md">
       <div className="container-custom">
-        <div className="flex items-center justify-between h-20 md:h-24">
-          {/* Logo */}
-          <Link href="/" className="flex items-center group">
+        <div className="flex h-[4.5rem] items-center gap-3 lg:h-20">
+          <Link href="/" className="mr-auto flex items-center gap-2.5 shrink-0" onClick={close}>
             <Image
-              src="/teamwork-roofing-logo.png"
+              src="/brand/teamwork-logo-metallic.png"
               alt="Teamwork Roofing Services"
-              width={250}
-              height={194}
-              className="h-14 md:h-16 w-auto transition-transform group-hover:scale-105"
+              width={320}
+              height={320}
               priority
+              className="h-10 w-10 object-contain md:h-11 md:w-11"
             />
+            <span className="hidden font-mono text-[0.62rem] uppercase leading-tight tracking-[0.16em] text-steel sm:block">
+              Teamwork
+              <span className="block">Roofing Services</span>
+            </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-1">
-            {/* Services Mega Menu */}
-            <div
-              className="relative"
-              onMouseEnter={() => setServicesDropdownOpen(true)}
-              onMouseLeave={() => setServicesDropdownOpen(false)}
-            >
-              <button className="flex items-center space-x-1 px-3 py-2 text-text-secondary hover:text-teamwork-green transition-colors font-medium rounded-lg hover:bg-gray-50">
-                <span>Services</span>
-                <FiChevronDown className={`w-4 h-4 transition-transform ${servicesDropdownOpen ? 'rotate-180' : ''}`} />
-              </button>
-
-              {servicesDropdownOpen && (
-                <div className="absolute top-full left-0 mt-2 w-72 bg-white border border-gray-200 rounded-xl shadow-2xl py-3 animate-in fade-in slide-in-from-top-2 duration-200">
-                  <div className="px-4 py-2 border-b border-gray-100">
-                    <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Our Services</p>
-                  </div>
-                  <Link href="/services/" className="flex items-center px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-green-50 transition-all group">
-                    <div className="w-8 h-8 rounded-lg bg-teamwork-green/10 flex items-center justify-center mr-3 group-hover:bg-teamwork-green/20 transition-colors">
-                      <span className="text-xs font-bold text-teamwork-green">All</span>
-                    </div>
-                    <span className="font-medium">All Services</span>
-                  </Link>
-                  <Link href="/services/roof-replacement/" className="flex items-center px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-green-50 transition-all">
-                    <div className="w-2 h-2 rounded-full bg-teamwork-green/40 mr-4"></div>
-                    <span>Roof Replacement</span>
-                  </Link>
-                  <Link href="/services/roof-repair/" className="flex items-center px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-green-50 transition-all">
-                    <div className="w-2 h-2 rounded-full bg-teamwork-green/40 mr-4"></div>
-                    <span>Roof Repair</span>
-                  </Link>
-                  <Link href="/services/gutters/" className="flex items-center px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-green-50 transition-all">
-                    <div className="w-2 h-2 rounded-full bg-teamwork-green/40 mr-4"></div>
-                    <span>Gutters</span>
-                  </Link>
-                  <Link href="/services/siding/" className="flex items-center px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-green-50 transition-all">
-                    <div className="w-2 h-2 rounded-full bg-teamwork-green/40 mr-4"></div>
-                    <span>Siding</span>
-                  </Link>
-                  <Link href="/services/windows/" className="flex items-center px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-green-50 transition-all">
-                    <div className="w-2 h-2 rounded-full bg-teamwork-green/40 mr-4"></div>
-                    <span>Windows</span>
-                  </Link>
-                  <Link href="/storm/" className="flex items-center px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-green-50 transition-all">
-                    <div className="w-2 h-2 rounded-full bg-teamwork-green/40 mr-4"></div>
-                    <span>Storm Damage</span>
-                  </Link>
-                </div>
-              )}
-            </div>
-
-            <Link href="/storm/" className="px-3 py-2 text-text-secondary hover:text-teamwork-green transition-colors font-medium rounded-lg hover:bg-gray-50">
-              Storm Damage
-            </Link>
-            <div className="relative group">
-              <Link href="/service-areas/" className="flex items-center space-x-1 px-3 py-2 text-text-secondary hover:text-teamwork-green transition-colors font-medium rounded-lg hover:bg-gray-50">
-                <span>Service Areas</span>
-                <FiChevronDown className="w-4 h-4" />
-              </Link>
-              <div className="absolute top-full left-0 hidden group-hover:block mt-2 w-56 bg-white border border-gray-200 rounded-xl shadow-2xl py-2">
-                <Link href="/overland-park-ks/" className="block px-4 py-2 text-text-secondary hover:text-teamwork-green hover:bg-green-50">Overland Park</Link>
-                <Link href="/olathe-ks/" className="block px-4 py-2 text-text-secondary hover:text-teamwork-green hover:bg-green-50">Olathe</Link>
-                <Link href="/lenexa-ks/" className="block px-4 py-2 text-text-secondary hover:text-teamwork-green hover:bg-green-50">Lenexa</Link>
-                <Link href="/leawood-ks/" className="block px-4 py-2 text-text-secondary hover:text-teamwork-green hover:bg-green-50">Leawood</Link>
-                <Link href="/service-areas/" className="block px-4 py-2 text-teamwork-green hover:bg-green-50">All service areas</Link>
-              </div>
-            </div>
-            <Link href="/financing/" className="px-3 py-2 text-text-secondary hover:text-teamwork-green transition-colors font-medium rounded-lg hover:bg-gray-50">
-              Financing
-            </Link>
-            <Link href="/warranty/" className="px-3 py-2 text-text-secondary hover:text-teamwork-green transition-colors font-medium rounded-lg hover:bg-gray-50">
-              Warranty
-            </Link>
-            <Link href="/gallery/" className="px-3 py-2 text-text-secondary hover:text-teamwork-green transition-colors font-medium rounded-lg hover:bg-gray-50">
-              Gallery
-            </Link>
-            <Link href="/reviews/" className="px-3 py-2 text-text-secondary hover:text-teamwork-green transition-colors font-medium rounded-lg hover:bg-gray-50">
-              Reviews
-            </Link>
-            <Link href="/faq/" className="px-3 py-2 text-text-secondary hover:text-teamwork-green transition-colors font-medium rounded-lg hover:bg-gray-50">
-              FAQ
-            </Link>
-            <Link href="/contact/" className="px-3 py-2 text-text-secondary hover:text-teamwork-green transition-colors font-medium rounded-lg hover:bg-gray-50">
-              Contact
-            </Link>
+          <nav className="hidden shrink-0 items-center xl:flex" aria-label="Primary">
+            <DesktopMenu
+              label="Services"
+              open={servicesOpen}
+              setOpen={setServicesOpen}
+              links={serviceLinks}
+            />
+            <Link href="/storm/" className="nav-link">Storm Damage</Link>
+            <DesktopMenu
+              label="Service Areas"
+              open={areasOpen}
+              setOpen={setAreasOpen}
+              links={areaLinks}
+              href="/service-areas/"
+            />
+            <Link href="/financing/" className="nav-link">Financing</Link>
+            <Link href="/warranty/" className="nav-link">Warranty</Link>
+            <Link href="/gallery/" className="nav-link">Gallery</Link>
+            <Link href="/reviews/" className="nav-link">Reviews</Link>
+            <Link href="/faq/" className="nav-link">FAQ</Link>
+            <Link href="/contact/" className="nav-link">Contact</Link>
           </nav>
 
-          {/* Desktop CTAs */}
-          <div className="hidden lg:flex items-center gap-3">
-            <a
-              href="tel:+19132779925"
-              className="flex items-center gap-2 px-4 py-2.5 text-teamwork-green hover:bg-green-50 rounded-lg transition-all font-semibold group"
-            >
-              <div className="w-9 h-9 rounded-lg bg-teamwork-green/10 flex items-center justify-center group-hover:bg-teamwork-green/20 transition-colors">
-                <FiPhone className="w-4 h-4" />
-              </div>
-              <span className="hidden xl:inline">(913) 277-9925</span>
-            </a>
-            <Link
-              href="/inspect/"
-              className="px-6 py-2.5 bg-teamwork-green text-white font-semibold rounded-lg hover:bg-teamwork-green-dark transition-all shadow-md hover:shadow-lg transform hover:scale-[1.02]"
-            >
-              Book Inspection
-            </Link>
-          </div>
-
-          {/* Mobile Menu Button */}
+          <a href={PHONE_TEL} className="hidden whitespace-nowrap text-sm tracking-wide text-paper hover:text-steel lg:inline">
+            {PHONE_DISPLAY}
+          </a>
+          <a href={PHONE_TEL} className="whitespace-nowrap text-xs tracking-wide text-paper lg:hidden" aria-label={`Call ${PHONE_DISPLAY}`}>
+            {PHONE_DISPLAY}
+          </a>
+          <Link href="/inspect/" className="btn-primary px-3 py-2 text-sm md:px-5">
+            <span className="sm:hidden">Book</span>
+            <span className="hidden sm:inline">Book Inspection</span>
+          </Link>
           <button
-            className="lg:hidden p-2 text-text-primary hover:bg-gray-100 rounded-lg transition-colors"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center border border-line text-paper xl:hidden"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav"
+            onClick={() => setMobileOpen((open) => !open)}
           >
-            {mobileMenuOpen ? <FiX className="w-6 h-6" /> : <FiMenu className="w-6 h-6" />}
+            {mobileOpen ? <FiX className="h-5 w-5" /> : <FiMenu className="h-5 w-5" />}
+            <span className="sr-only">{mobileOpen ? 'Close menu' : 'Open menu'}</span>
           </button>
         </div>
-
-        {/* Mobile Menu */}
-        {mobileMenuOpen && (
-          <nav className="lg:hidden py-6 border-t border-light-border animate-in slide-in-from-top duration-300">
-            <div className="flex flex-col space-y-1">
-              <Link href="/services/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors font-medium">
-                All Services
-              </Link>
-              <Link href="/services/roof-replacement/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors pl-8">
-                Roof Replacement
-              </Link>
-              <Link href="/services/roof-repair/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors pl-8">
-                Roof Repair
-              </Link>
-              <Link href="/services/gutters/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors pl-8">
-                Gutters
-              </Link>
-              <Link href="/services/siding/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors pl-8">
-                Siding
-              </Link>
-              <Link href="/services/windows/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors pl-8">
-                Windows
-              </Link>
-              <Link href="/storm/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors pl-8">
-                Storm Damage
-              </Link>
-              <Link href="/storm/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors font-medium">
-                Storm Damage
-              </Link>
-              <Link href="/service-areas/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors font-medium">
-                Service Areas
-              </Link>
-              <Link href="/overland-park-ks/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors pl-8">
-                Overland Park
-              </Link>
-              <Link href="/olathe-ks/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors pl-8">
-                Olathe
-              </Link>
-              <Link href="/lenexa-ks/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors pl-8">
-                Lenexa
-              </Link>
-              <Link href="/leawood-ks/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors pl-8">
-                Leawood
-              </Link>
-              <Link href="/financing/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors font-medium">
-                Financing
-              </Link>
-              <Link href="/warranty/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors font-medium">
-                Warranty
-              </Link>
-              <Link href="/gallery/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors font-medium">
-                Gallery
-              </Link>
-              <Link href="/reviews/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors font-medium">
-                Reviews
-              </Link>
-              <Link href="/faq/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors font-medium">
-                FAQ
-              </Link>
-              <Link href="/about/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors font-medium">
-                About
-              </Link>
-              <Link href="/contact/" className="px-4 py-3 text-text-secondary hover:text-teamwork-green hover:bg-gray-50 rounded-lg transition-colors font-medium">
-                Contact
-              </Link>
-
-              {/* Mobile CTAs */}
-              <div className="pt-4 px-4 space-y-3 border-t border-gray-200 mt-4">
-                <a
-                  href="tel:+19132779925"
-                  className="flex items-center justify-center gap-2 px-6 py-3 bg-gray-100 text-teamwork-green rounded-lg font-semibold hover:bg-gray-200 transition-colors"
-                >
-                  <FiPhone className="w-4 h-4" />
-                  (913) 277-9925
-                </a>
-                <Link
-                  href="/inspect/"
-                  className="flex items-center justify-center px-6 py-3 bg-teamwork-green text-white font-semibold rounded-lg hover:bg-teamwork-green-dark transition-colors"
-                >
-                  Book Inspection
-                </Link>
-              </div>
-            </div>
-          </nav>
-        )}
       </div>
 
-      {/* Service Area Line - Subtle and Modern */}
-      <div className="bg-gradient-to-r from-gray-50 via-green-50/30 to-gray-50 border-t border-gray-100">
-        <div className="container-custom py-2.5">
-          <p className="text-center text-xs text-text-muted flex items-center justify-center gap-2">
-            <FiMapPin className="w-3.5 h-3.5 text-teamwork-green" />
-            <span>Serving Kansas City Metro — KCK, KCMO, Johnson County, and surrounding areas</span>
-          </p>
-        </div>
-      </div>
+      {mobileOpen ? (
+        <nav id="mobile-nav" className="max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-line bg-graphite xl:hidden" aria-label="Mobile">
+          <div className="container-custom flex flex-col py-4">
+            {serviceLinks.map((link) => (
+              <Link key={link.href + link.label} href={link.href} onClick={close} className="border-b border-line py-3 text-paper">
+                {link.label}
+              </Link>
+            ))}
+            {areaLinks.map((link) => (
+              <Link key={link.href} href={link.href} onClick={close} className="border-b border-line py-3 text-paper">
+                {link.label}
+              </Link>
+            ))}
+            <Link href="/financing/" onClick={close} className="border-b border-line py-3 text-paper">Financing</Link>
+            <Link href="/warranty/" onClick={close} className="border-b border-line py-3 text-paper">Warranty</Link>
+            <Link href="/gallery/" onClick={close} className="border-b border-line py-3 text-paper">Gallery</Link>
+            <Link href="/reviews/" onClick={close} className="border-b border-line py-3 text-paper">Reviews</Link>
+            <Link href="/faq/" onClick={close} className="border-b border-line py-3 text-paper">FAQ</Link>
+            <Link href="/about/" onClick={close} className="border-b border-line py-3 text-paper">About</Link>
+            <Link href="/contact/" onClick={close} className="border-b border-line py-3 text-paper">Contact</Link>
+            <a href={PHONE_TEL} className="py-4 text-paper">{PHONE_DISPLAY}</a>
+          </div>
+        </nav>
+      ) : null}
     </header>
+  )
+}
+
+function DesktopMenu({
+  label,
+  open,
+  setOpen,
+  links,
+  href,
+}: {
+  label: string
+  open: boolean
+  setOpen: (open: boolean) => void
+  links: { href: string; label: string }[]
+  href?: string
+}) {
+  return (
+    <div
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onFocus={() => setOpen(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false)
+      }}
+    >
+      {href ? (
+        <Link href={href} className="nav-link inline-flex items-center gap-1" aria-expanded={open}>
+          {label}
+          <FiChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
+        </Link>
+      ) : (
+        <button
+          type="button"
+          className="nav-link inline-flex items-center gap-1"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          {label}
+          <FiChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
+        </button>
+      )}
+      {open ? (
+        <div className="absolute left-0 top-full z-20 min-w-[15rem] border border-line bg-raised py-2 shadow-none">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="block px-4 py-2.5 text-sm text-paper hover:bg-graphite hover:text-steel"
+              onClick={() => setOpen(false)}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </div>
+      ) : null}
+    </div>
   )
 }
