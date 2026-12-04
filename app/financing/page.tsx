@@ -1,11 +1,12 @@
 import Link from 'next/link'
 import { FiCheckCircle, FiDollarSign } from 'react-icons/fi'
 import CTABand from '@/components/CTABand'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/financing/', {
   title: 'Financing Options | Teamwork Roofing Kansas City',
   description: 'Flexible financing options for roofing, gutters, siding, and windows. Make your home improvement project affordable.',
-}
+})
 
 export default function FinancingPage() {
   return (

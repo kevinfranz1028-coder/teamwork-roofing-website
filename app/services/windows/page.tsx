@@ -2,11 +2,12 @@ import Link from 'next/link'
 import PromiseStrip from '@/components/PromiseStrip'
 import CTABand from '@/components/CTABand'
 import BrandsWeInstall from '@/components/BrandsWeInstall'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/services/windows/', {
   title: 'Window Replacement Kansas City | Teamwork Roofing',
   description: 'Energy-efficient window replacement in Kansas City Metro. Professional installation, multiple styles, financing available.',
-}
+})
 
 export default function WindowsPage() {
   return (

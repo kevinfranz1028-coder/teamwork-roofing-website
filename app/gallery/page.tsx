@@ -14,7 +14,8 @@ export default function GalleryPage() {
   const [lightboxImages, setLightboxImages] = useState<{ src: string; alt: string }[]>([])
   const [lightboxIndex, setLightboxIndex] = useState(0)
 
-  const cities = ['All', 'Overland Park', 'Leawood', 'Lenexa', 'Kansas City', 'Olathe', 'Other']
+  const cityOrder = ['Overland Park', 'Olathe', 'Kansas City', 'Leawood', 'Lenexa', 'Other']
+  const cities = ['All', ...cityOrder.filter((city) => galleryProjects.some((project) => project.city === city))]
   const jobTypes = [
     { value: 'All', label: 'All Projects' },
     { value: 'full-replacement', label: 'Full Replacement' },

@@ -1,10 +1,11 @@
 import { FiShield, FiCheckCircle, FiX } from 'react-icons/fi'
 import CTABand from '@/components/CTABand'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/warranty/', {
   title: 'Teamwork Warranty | Roofing Services Kansas City',
   description: 'Our warranty commitment: professional installation backed by the Teamwork partnership promise.',
-}
+})
 
 export default function WarrantyPage() {
   return (

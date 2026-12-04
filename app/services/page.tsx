@@ -2,11 +2,12 @@ import Link from 'next/link'
 import { FiHome, FiDroplet, FiLayers, FiSquare, FiTool, FiRefreshCw } from 'react-icons/fi'
 import PromiseStrip from '@/components/PromiseStrip'
 import CTABand from '@/components/CTABand'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/services/', {
   title: 'Roofing & Exterior Services | Teamwork Roofing Kansas City',
   description: 'Complete roofing and exterior services: roof replacement, repair, gutters, siding, and windows for Kansas City Metro homes.',
-}
+})
 
 export default function ServicesPage() {
   const services = [

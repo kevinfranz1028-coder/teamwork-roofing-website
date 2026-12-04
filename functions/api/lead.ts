@@ -33,7 +33,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     //       'Authorization': `Bearer ${context.env.RESEND_API_KEY}`
     //     },
     //     body: JSON.stringify({
-    //       from: 'leads@teamworkroofing.com',
+    //       from: 'leads@teamworkroofingkc.com',
     //       to: 'your-email@example.com',
     //       subject: `New Lead: ${data.name}`,
     //       html: `

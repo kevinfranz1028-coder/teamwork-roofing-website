@@ -2,15 +2,15 @@ import Link from 'next/link'
 import { FiHome, FiTool, FiCloudRain, FiDroplet, FiLayers, FiSquare, FiCheckCircle } from 'react-icons/fi'
 import PromiseStrip from '@/components/PromiseStrip'
 import CTABand from '@/components/CTABand'
-import LocalProjectsSection from '@/components/LocalProjectsSection'
 import NeighborhoodsSection from '@/components/NeighborhoodsSection'
 import TrustBlock from '@/components/TrustBlock'
 import { cities } from '@/content/cities'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/leawood-ks/', {
   title: 'Leawood Roofing Company | Teamwork Roofing Services',
   description: 'Teamwork Roofing Services provides roofing, gutters, siding, and windows in Leawood, KS. Same-week inspections, photo-proof documentation, clean job sites, financing, and a Teamwork Warranty.',
-}
+})
 
 const cityData = cities['leawood-ks']
 
@@ -34,33 +34,6 @@ export default function LeawoodPage() {
 
   return (
     <>
-      {/* Schema Markup */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'LocalBusiness',
-            name: `Teamwork Roofing Services - ${cityData.cityName}`,
-            image: 'https://teamworkroofing.com/logo.png',
-            '@id': `https://teamworkroofing.com/${cityData.slug}/`,
-            url: `https://teamworkroofing.com/${cityData.slug}/`,
-            telephone: `+1-${cityData.phone.replace(/-/g, '')}`,
-            address: {
-              '@type': 'PostalAddress',
-              addressLocality: cityData.cityName,
-              addressRegion: cityData.state,
-              addressCountry: 'US'
-            },
-            areaServed: {
-              '@type': 'City',
-              name: cityData.cityName
-            },
-            priceRange: '$$'
-          })
-        }}
-      />
-
       {/* Hero */}
       <section className="section-padding bg-light-bg">
         <div className="container-custom">
@@ -132,8 +105,6 @@ export default function LeawoodPage() {
       </section>
 
       <PromiseStrip />
-
-      <LocalProjectsSection city={cityData.cityName} />
 
       {/* The Teamwork Process */}
       <section className="section-padding bg-light-bg">

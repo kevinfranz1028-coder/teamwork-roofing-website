@@ -3,11 +3,12 @@ import { FiCheckCircle, FiPhone, FiMessageSquare } from 'react-icons/fi'
 import PromiseStrip from '@/components/PromiseStrip'
 import CTABand from '@/components/CTABand'
 import BrandsWeInstall from '@/components/BrandsWeInstall'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/services/roof-repair/', {
   title: 'Roof Repair Kansas City | Fast Professional Service',
   description: 'Fast roof repair in Kansas City Metro. Same-week service, photo documentation, honest repair vs replace guidance. Call 913-277-9925',
-}
+})
 
 export default function RoofRepairPage() {
   const commonIssues = [

@@ -1,7 +1,9 @@
-export const metadata = {
+import { withCanonical } from '@/lib/seo'
+
+export const metadata = withCanonical('/terms/', {
   title: 'Terms of Service | Teamwork Roofing Services',
   description: 'Terms of service for Teamwork Roofing Services LLC',
-}
+})
 
 export default function TermsPage() {
   return (

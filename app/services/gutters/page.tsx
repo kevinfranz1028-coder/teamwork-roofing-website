@@ -3,11 +3,12 @@ import { FiCheckCircle } from 'react-icons/fi'
 import PromiseStrip from '@/components/PromiseStrip'
 import CTABand from '@/components/CTABand'
 import BrandsWeInstall from '@/components/BrandsWeInstall'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/services/gutters/', {
   title: 'Gutter Installation & Repair Kansas City | Teamwork Roofing',
   description: 'Seamless gutters, gutter guards, and professional repair in Kansas City Metro. Photo-documented, clean site guarantee.',
-}
+})
 
 export default function GuttersPage() {
   return (

@@ -2,11 +2,12 @@ import Link from 'next/link'
 import PromiseStrip from '@/components/PromiseStrip'
 import CTABand from '@/components/CTABand'
 import BrandsWeInstall from '@/components/BrandsWeInstall'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/services/siding/', {
   title: 'Siding Installation & Repair Kansas City | Teamwork Roofing',
   description: 'Professional siding installation and repair in Kansas City Metro. Multiple material options, expert installation.',
-}
+})
 
 export default function SidingPage() {
   return (

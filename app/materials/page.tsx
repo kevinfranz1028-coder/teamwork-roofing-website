@@ -1,10 +1,11 @@
 import Link from 'next/link'
 import CTABand from '@/components/CTABand'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/materials/', {
   title: 'Roofing Materials & Systems We Install | Teamwork Roofing',
   description: 'Teamwork Roofing installs premium roofing systems including architectural shingles, synthetic slate, concrete tile, and low-slope membranes from leading manufacturers.',
-}
+})
 
 interface Brand {
   name: string

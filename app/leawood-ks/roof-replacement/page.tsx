@@ -4,11 +4,12 @@ import PromiseStrip from '@/components/PromiseStrip'
 import CTABand from '@/components/CTABand'
 import BrandsWeInstall from '@/components/BrandsWeInstall'
 import { cities } from '@/content/cities'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/leawood-ks/roof-replacement/', {
   title: 'Roof Replacement Leawood, KS | Warranty + Clean Site | Teamwork',
   description: 'Professional roof replacement in Leawood. Photo-proof inspection, clean site guarantee, financing, Teamwork Warranty. Same-week inspections.',
-}
+})
 
 const cityData = cities['leawood-ks']
 

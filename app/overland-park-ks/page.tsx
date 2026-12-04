@@ -2,14 +2,14 @@ import Link from 'next/link'
 import { FiHome, FiTool, FiCloudRain, FiDroplet, FiLayers, FiSquare, FiCheckCircle } from 'react-icons/fi'
 import PromiseStrip from '@/components/PromiseStrip'
 import CTABand from '@/components/CTABand'
-import LocalProjectsSection from '@/components/LocalProjectsSection'
 import NeighborhoodsSection from '@/components/NeighborhoodsSection'
 import TrustBlock from '@/components/TrustBlock'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/overland-park-ks/', {
   title: 'Overland Park Roofing Company | Teamwork Roofing Services',
   description: 'Teamwork Roofing Services provides roofing, gutters, siding, and windows in Overland Park, KS. Same-week inspections, photo-proof documentation, clean job sites, financing, and a Teamwork Warranty.',
-}
+})
 
 interface FAQ {
   q: string
@@ -92,38 +92,6 @@ export default function OverlandParkPage() {
 
   return (
     <>
-      {/* Schema Markup */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'LocalBusiness',
-            name: 'Teamwork Roofing Services - Overland Park',
-            image: 'https://teamworkroofing.com/logo.png',
-            '@id': 'https://teamworkroofing.com/overland-park-ks/',
-            url: 'https://teamworkroofing.com/overland-park-ks/',
-            telephone: '+1-913-277-9925',
-            address: {
-              '@type': 'PostalAddress',
-              addressLocality: 'Overland Park',
-              addressRegion: 'KS',
-              addressCountry: 'US'
-            },
-            geo: {
-              '@type': 'GeoCoordinates',
-              latitude: 38.9822,
-              longitude: -94.6708
-            },
-            areaServed: {
-              '@type': 'City',
-              name: 'Overland Park'
-            },
-            priceRange: '$$'
-          })
-        }}
-      />
-
       {/* Hero */}
       <section className="section-padding bg-light-bg">
         <div className="container-custom">
@@ -195,8 +163,6 @@ export default function OverlandParkPage() {
       </section>
 
       <PromiseStrip />
-
-      <LocalProjectsSection city="Overland Park" />
 
       {/* The Teamwork Process */}
       <section className="section-padding bg-light-bg">

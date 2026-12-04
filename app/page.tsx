@@ -8,6 +8,10 @@ import TrustBlock from '@/components/TrustBlock'
 import RecentWorkStrip from '@/components/RecentWorkStrip'
 import HomeHero from '@/components/HomeHero'
 
+import { withCanonical } from '@/lib/seo'
+
+export const metadata = withCanonical('/')
+
 export default function Home() {
   const services = [
     {

@@ -3,11 +3,12 @@ import { FiCheckCircle, FiAlertTriangle, FiDollarSign } from 'react-icons/fi'
 import PromiseStrip from '@/components/PromiseStrip'
 import CTABand from '@/components/CTABand'
 import { cities } from '@/content/cities'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/lenexa-ks/roofing-companies/', {
   title: 'Roofing Companies Lenexa, KS | How to Compare | Teamwork',
   description: 'Choosing between roofing companies in Lenexa? Learn how to compare quotes apples-to-apples, spot red flags, and select the right partner.',
-}
+})
 
 const cityData = cities['lenexa-ks']
 

@@ -1,11 +1,12 @@
 import Link from 'next/link'
 import { FiMapPin, FiCheckCircle } from 'react-icons/fi'
 import CTABand from '@/components/CTABand'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/service-areas/', {
   title: 'Service Areas — Kansas City Metro | Teamwork Roofing',
   description: 'Teamwork serves the Kansas City Metro with roofing and exterior services. Roof repair, roof replacement, gutters, siding, windows, and storm inspections across KS and MO.',
-}
+})
 
 export default function ServiceAreasPage() {
   const cities = [

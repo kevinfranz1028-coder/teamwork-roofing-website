@@ -2,13 +2,13 @@ import Link from 'next/link'
 import { FiShield, FiClock, FiCamera, FiDollarSign, FiCheckCircle } from 'react-icons/fi'
 import PromiseStrip from '@/components/PromiseStrip'
 import CTABand from '@/components/CTABand'
-import LocalProjectsSection from '@/components/LocalProjectsSection'
 import TrustBlock from '@/components/TrustBlock'
+import { withCanonical } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = withCanonical('/overland-park-ks/roofing-contractor/', {
   title: 'Roofing Contractor Overland Park, KS | Warranty + Financing | Teamwork',
   description: 'Your Overland Park roofing contractor built on partnership. Same-week inspections, photo-proof documentation, clean site guarantee, financing, warranty.',
-}
+})
 
 export default function RoofingContractorPage() {
   const guarantees = [
@@ -135,8 +135,6 @@ export default function RoofingContractorPage() {
           </div>
         </div>
       </section>
-
-      <LocalProjectsSection city="Overland Park" />
 
       <section className="section-padding bg-light-bg">
         <div className="container-custom">
