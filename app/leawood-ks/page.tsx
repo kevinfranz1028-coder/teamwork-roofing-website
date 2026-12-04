@@ -5,6 +5,7 @@ import CTABand from '@/components/CTABand'
 import NeighborhoodsSection from '@/components/NeighborhoodsSection'
 import TrustBlock from '@/components/TrustBlock'
 import { cities } from '@/content/cities'
+import { RouteSchema } from '@/components/SeoBlocks'
 import { withCanonical } from '@/lib/seo'
 
 export const metadata = withCanonical('/leawood-ks/', {
@@ -16,8 +17,8 @@ const cityData = cities['leawood-ks']
 
 export default function LeawoodPage() {
   const services = [
-    { icon: FiTool, title: 'Roof Repair', href: '/leawood-ks/roof-repair/' },
-    { icon: FiHome, title: 'Roof Replacement', href: '/leawood-ks/roof-replacement/' },
+    { icon: FiTool, title: 'Roof Repair', href: '/services/roof-repair/' },
+    { icon: FiHome, title: 'Roof Replacement', href: '/services/roof-replacement/' },
     { icon: FiCloudRain, title: 'Storm Damage', href: '/storm/' },
     { icon: FiDroplet, title: 'Gutters', href: '/services/gutters/' },
     { icon: FiLayers, title: 'Siding', href: '/services/siding/' },
@@ -34,6 +35,16 @@ export default function LeawoodPage() {
 
   return (
     <>
+      <RouteSchema
+        crumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Service Areas', path: '/service-areas/' },
+          { name: 'Leawood', path: '/leawood-ks/' },
+        ]}
+        faqs={cityData.faqs.map(({ q, a }) => ({ q, a }))}
+        cityName="Leawood"
+        pagePath="/leawood-ks/"
+      />
       {/* Hero */}
       <section className="section-padding bg-light-bg">
         <div className="container-custom">

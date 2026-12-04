@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import CTABand from '@/components/CTABand'
+import { RouteSchema } from '@/components/SeoBlocks'
 import { withCanonical } from '@/lib/seo'
 
 export const metadata = withCanonical('/materials/', {
@@ -54,6 +55,7 @@ function BrandChips({ brands }: { brands: Brand[] }) {
 export default function MaterialsPage() {
   return (
     <>
+      <RouteSchema crumbs={[{ name: 'Home', path: '/' }, { name: 'Materials', path: '/materials/' }]} />
       {/* Hero */}
       <section className="section-padding bg-light-bg">
         <div className="container-custom">

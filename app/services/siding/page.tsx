@@ -2,6 +2,7 @@ import Link from 'next/link'
 import PromiseStrip from '@/components/PromiseStrip'
 import CTABand from '@/components/CTABand'
 import BrandsWeInstall from '@/components/BrandsWeInstall'
+import { RouteSchema } from '@/components/SeoBlocks'
 import { withCanonical } from '@/lib/seo'
 
 export const metadata = withCanonical('/services/siding/', {
@@ -12,6 +13,11 @@ export const metadata = withCanonical('/services/siding/', {
 export default function SidingPage() {
   return (
     <>
+      <RouteSchema
+        crumbs={[{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: 'Siding', path: '/services/siding/' }]}
+        serviceType="Siding installation and repair"
+        pagePath="/services/siding/"
+      />
       <section className="section-padding bg-light-bg">
         <div className="container-custom">
           <div className="max-w-3xl">

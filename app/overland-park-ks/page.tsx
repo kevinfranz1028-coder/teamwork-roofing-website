@@ -1,245 +1,140 @@
 import Link from 'next/link'
-import { FiHome, FiTool, FiCloudRain, FiDroplet, FiLayers, FiSquare, FiCheckCircle } from 'react-icons/fi'
-import PromiseStrip from '@/components/PromiseStrip'
-import CTABand from '@/components/CTABand'
-import NeighborhoodsSection from '@/components/NeighborhoodsSection'
-import TrustBlock from '@/components/TrustBlock'
+import GoogleReviews from '@/components/GoogleReviews'
+import { FaqList, PageCta, PhoneLink, RouteSchema, ServicesInCity } from '@/components/SeoBlocks'
 import { withCanonical } from '@/lib/seo'
+import type { Faq } from '@/lib/schema'
 
 export const metadata = withCanonical('/overland-park-ks/', {
-  title: 'Overland Park Roofing Company | Teamwork Roofing Services',
-  description: 'Teamwork Roofing Services provides roofing, gutters, siding, and windows in Overland Park, KS. Same-week inspections, photo-proof documentation, clean job sites, financing, and a Teamwork Warranty.',
+  title: 'Overland Park Roofing Contractor | Teamwork Roofing',
+  description: 'Overland Park roofing contractor on College Blvd. Roof replacement, repair, hail damage inspections, gutters, and siding. Lifetime workmanship warranty.',
 })
 
-interface FAQ {
-  q: string
-  a: string
-  link?: {
-    text: string
-    href: string
-  }
-}
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Service Areas', path: '/service-areas/' },
+  { name: 'Overland Park', path: '/overland-park-ks/' },
+]
+
+const faqs: Faq[] = [
+  { q: 'Do you serve all of Overland Park?', a: 'Yes. We serve homeowners across Overland Park, from Old Overland Park to the newer neighborhoods in the south part of the city.' },
+  { q: 'Where is your office?', a: 'We are at 8595 College Blvd, Suite 150-J, Overland Park, KS 66210.' },
+  { q: 'How fast can you inspect my roof?', a: 'We schedule inspections the same week you call whenever we can. If you have an active leak, call or text (913) 277-9925 right away.' },
+  { q: 'Can you inspect my roof after hail or wind?', a: 'Yes. We inspect the full exterior and give you photos and a written scope. We can be on site when your adjuster visits if you ask us to.' },
+  { q: 'Are you licensed in Kansas?', a: 'Yes. Teamwork Roofing Services LLC is a Kansas licensed roofing contractor, license #26-004886.' },
+  { q: 'Do you handle permits in Overland Park?', a: 'Yes. We handle the permit paperwork required for the work.' },
+  { q: 'Do you offer financing?', a: 'Financing options are available. Ask us when you book your inspection.' },
+]
 
 export default function OverlandParkPage() {
-  const services = [
-    { icon: FiTool, title: 'Roof Repair', href: '/overland-park-ks/roof-repair/' },
-    { icon: FiHome, title: 'Roof Replacement', href: '/services/roof-replacement/' },
-    { icon: FiCloudRain, title: 'Storm Damage', href: '/storm/' },
-    { icon: FiDroplet, title: 'Gutters', href: '/services/gutters/' },
-    { icon: FiLayers, title: 'Siding', href: '/services/siding/' },
-    { icon: FiSquare, title: 'Windows', href: '/services/windows/' }
-  ]
-
-  const processSteps = [
-    { number: 1, title: 'Same-Week Inspection', description: 'We schedule and arrive fast in Overland Park' },
-    { number: 2, title: 'Photo Documentation', description: 'Every detail captured and shared with you' },
-    { number: 3, title: 'Clear Options', description: 'Honest choices and pricing — no pressure' },
-    { number: 4, title: 'Expert Installation', description: 'Professional work with clean site practices' },
-    { number: 5, title: 'Teamwork Warranty', description: 'Backed by our partnership commitment' }
-  ]
-
-  const neighborhoods = [
-    'Downtown Overland Park',
-    'Old Overland Park',
-    'Nottingham by the Green',
-    'Nall Hills',
-    'Stanley',
-    'Cherokee Hills',
-    'Maple Crest',
-    'Wilshire by the Lake',
-    'Deer Creek',
-    'LionsGate',
-    'Red Fox',
-    'Indian Creek'
-  ]
-
-  const faqs: FAQ[] = [
-    {
-      q: 'Do you serve all of Overland Park?',
-      a: 'Yes — we serve homeowners across all of Overland Park, including Downtown and Old Overland Park, Nall Hills, Stanley, Deer Creek, Wilshire by the Lake, and surrounding neighborhoods.'
-    },
-    {
-      q: 'How fast can you inspect my roof in Overland Park?',
-      a: 'We promise same-week inspections. Most Overland Park inspections are scheduled within 1-3 days of your call.'
-    },
-    {
-      q: 'Do you provide photo documentation?',
-      a: 'Yes, every inspection includes detailed photos so you can see exactly what we see. Full transparency.'
-    },
-    {
-      q: 'Can you inspect my roof after hail or wind storms in Overland Park?',
-      a: 'Yes. We offer same-week storm inspections with professional photo documentation and a clear scope of recommended repairs. Book a storm inspection and we\'ll walk you through what we see.',
-      link: { text: 'storm inspections', href: '/storm/' }
-    },
-    {
-      q: 'Do you offer emergency roof leak help in Overland Park?',
-      a: 'Yes. If you have an active leak, call or text us right now. We will help you take the next best step and schedule an urgent inspection.',
-      link: { text: 'emergency roof leak help', href: '/overland-park-ks/emergency-roof-repair/' }
-    },
-    {
-      q: 'Are you licensed and insured in Kansas?',
-      a: 'Yes, we are fully licensed and insured to work throughout Kansas including Overland Park and Johnson County.'
-    },
-    {
-      q: 'Do you offer financing?',
-      a: 'Yes, we offer Teamwork Financing options with flexible terms to fit your budget.'
-    },
-    {
-      q: 'What is your warranty?',
-      a: 'Our Teamwork Warranty covers installation workmanship, plus manufacturer warranties on materials (25 years to lifetime depending on product).'
-    }
-  ]
-
   return (
     <>
-      {/* Hero */}
+      <RouteSchema crumbs={crumbs} faqs={faqs} cityName="Overland Park" pagePath="/overland-park-ks/" />
+
       <section className="section-padding bg-light-bg">
-        <div className="container-custom">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="heading-1 mb-6">
-              Roofing & Exteriors in <span className="text-teamwork-green">Overland Park, KS</span> — Built on Teamwork. Backed by Trust.
-            </h1>
-            <p className="text-xl text-text-secondary mb-8">
-              A partnership from day one. Teamwork is a local roofing company in Overland Park, KS providing roof repair, roof replacement, and storm inspections—backed by photo-proof documentation, clean site practices, flexible financing, and a Teamwork Warranty.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6">
-              <Link href="/inspect/" className="btn-primary">
-                Book Same-Week Inspection
-              </Link>
-              <Link href="/inspect/" className="btn-secondary">
-                Start Teamwork Estimate
-              </Link>
-            </div>
-
-            <p className="text-sm text-text-secondary mb-6 text-center">
-              Looking for a roofer in Overland Park? Start with a same-week inspection.
-            </p>
-
-            <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
-              <span className="px-3 py-1 bg-white border border-light-border rounded-full text-xs text-text-secondary">Licensed & Insured</span>
-              <span className="px-3 py-1 bg-white border border-light-border rounded-full text-xs text-text-secondary">Photo-Proof Inspection</span>
-              <span className="px-3 py-1 bg-white border border-light-border rounded-full text-xs text-text-secondary">Clean Site Guarantee</span>
-              <span className="px-3 py-1 bg-white border border-light-border rounded-full text-xs text-text-secondary">Same-Week Inspections</span>
-              <span className="px-3 py-1 bg-white border border-light-border rounded-full text-xs text-text-secondary">Financing Options</span>
-            </div>
-
-            <div className="flex items-center justify-center gap-6 text-text-secondary">
-              <a href="tel:9132779925" className="hover:text-teamwork-green transition-colors">
-                <FiCheckCircle className="inline w-5 h-5 mr-2" />
-                Call: 913-277-9925
-              </a>
-              <a href="sms:9132779925" className="hover:text-teamwork-green transition-colors">
-                Text: 913-277-9925
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Service Tiles */}
-      <section className="section-padding bg-white">
-        <div className="container-custom">
-          <h2 className="heading-2 mb-4 text-center">Our Services in Overland Park</h2>
-          <p className="text-text-secondary text-center mb-12 max-w-3xl mx-auto">
-            Roof repair, roof replacement, and exterior upgrades—done with clear communication, clean job sites, and photo documentation.
+        <div className="container-custom max-w-3xl">
+          <h1 className="heading-1 mb-6">Roofing Contractor in Overland Park, KS</h1>
+          <p className="text-lg text-text-secondary mb-8">
+            Teamwork Roofing Services is an Overland Park roofing company with an office on College Boulevard at 8595 College Blvd, Suite 150-J. We replace and repair roofs, inspect after hail and wind, and install gutters and siding for homeowners across Overland Park and the rest of Johnson County. When you call, you are talking to a local team, not a call center, and we schedule inspections the same week whenever we can.
           </p>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((service, index) => {
-              const Icon = service.icon
-              return (
-                <Link
-                  key={index}
-                  href={service.href}
-                  className="card hover:border-teamwork-green transition-all duration-200 group"
-                >
-                  <Icon className="w-12 h-12 text-teamwork-green mb-4 group-hover:scale-110 transition-transform" />
-                  <h3 className="text-xl font-semibold">{service.title}</h3>
-                </Link>
-              )
-            })}
-          </div>
+          <PageCta primary="Book an Overland Park Roof Inspection" />
         </div>
       </section>
 
-      <PromiseStrip />
+      <GoogleReviews max={5} heading="What homeowners say on Google" />
 
-      {/* The Teamwork Process */}
-      <section className="section-padding bg-light-bg">
-        <div className="container-custom">
-          <h2 className="heading-2 mb-4 text-center">The Teamwork Process</h2>
-          <p className="text-xl text-text-secondary text-center mb-12">Five steps, five promises</p>
-
-          <div className="grid md:grid-cols-5 gap-6">
-            {processSteps.map((step, index) => (
-              <div key={index} className="text-center">
-                <div className="w-16 h-16 rounded-full bg-teamwork-green/10 border-2 border-teamwork-green flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl font-bold text-teamwork-green">{step.number}</span>
-                </div>
-                <h4 className="font-semibold mb-2">{step.title}</h4>
-                <p className="text-sm text-text-secondary">{step.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <NeighborhoodsSection city="Overland Park" neighborhoods={neighborhoods} />
-
-      {/* Metro Coverage Link */}
-      <section className="py-6 bg-light-bg">
-        <div className="container-custom">
-          <p className="text-sm text-text-secondary text-center">
-            <Link href="/" className="hover:text-teamwork-green hover:underline transition-colors">
-              Serving more than Overland Park? View Kansas City Metro coverage →
-            </Link>
+      <section className="section-padding bg-white">
+        <div className="container-custom max-w-3xl">
+          <h2 className="heading-2 mb-4">Roofing for Overland Park homes</h2>
+          <p className="text-text-secondary">
+            Overland Park is large and varied, and the roofing needs vary with it. Older neighborhoods in the northern part of the city, such as Old Overland Park, often have homes that have been re-roofed once or twice already. Those roofs need a careful tear-off and a good look at the decking underneath. Newer subdivisions farther south, such as Nottingham by the Green, Deer Creek, Wilshire by the Lake, and the neighborhoods around Stanley, tend to have architectural shingles, larger rooflines, and more valleys and penetrations, which means more places for flashing to fail. We have worked across these kinds of homes, and we bring the same process to each one.
           </p>
         </div>
       </section>
 
-      {/* Trust & Quality */}
-      <section className="section-padding bg-white">
-        <div className="container-custom">
-          <h2 className="heading-2 mb-12 text-center">Why Choose Teamwork Roofing in Overland Park</h2>
-          <TrustBlock />
+      <section className="section-padding bg-light-bg">
+        <div className="container-custom max-w-3xl">
+          <h2 className="heading-2 mb-4">What we do in Overland Park</h2>
+          <ul className="space-y-3 text-text-secondary">
+            <li><Link href="/services/roof-replacement/" className="text-teamwork-green hover:underline">Roof replacement</Link>. Full tear-off, deck check, new underlayment, flashing, ventilation, and shingles from GAF, CertainTeed, Owens Corning, Malarkey, TAMKO, or IKO.</li>
+            <li><Link href="/services/roof-repair/" className="text-teamwork-green hover:underline">Roof repair</Link>. Leaks, flashing, vent boots, missing shingles, and storm damage that can be repaired.</li>
+            <li><Link href="/storm/" className="text-teamwork-green hover:underline">Hail and storm damage</Link>. A full exterior inspection with photos and a written scope you can share with your insurer.</li>
+            <li><Link href="/services/gutters/" className="text-teamwork-green hover:underline">Gutters</Link>. Seamless gutters, guards, and repairs.</li>
+            <li><Link href="/services/siding/" className="text-teamwork-green hover:underline">Siding</Link>. Vinyl, fiber cement, and composite siding installation and repair.</li>
+          </ul>
         </div>
       </section>
 
-      {/* FAQ */}
+      <section className="section-padding bg-white">
+        <div className="container-custom max-w-3xl">
+          <h2 className="heading-2 mb-4">Hail, wind, and what to do about it</h2>
+          <p className="text-text-secondary">
+            Overland Park gets its share of severe spring weather. After a storm, damage to shingles, gutters, and siding is often hard to spot from the ground, so we inspect the whole exterior and photograph what we find. If you decide to file an insurance claim, we can provide a written scope and estimate for your insurer, and we can be there when the adjuster visits if you want us there. We are not public adjusters and we do not negotiate claims, interpret policies, or waive deductibles. Read more on our <Link href="/storm/" className="text-teamwork-green hover:underline">storm damage page</Link>.
+          </p>
+        </div>
+      </section>
+
+      <section className="section-padding bg-light-bg">
+        <div className="container-custom max-w-3xl">
+          <h2 className="heading-2 mb-4">How an inspection works</h2>
+          <p className="text-text-secondary">
+            We arrive with the equipment to inspect the roof, take photos of every slope, and write up what we see. You get a clear explanation of whether your roof needs repair, replacement, or nothing at all right now. If you want a price, we send an itemized written estimate. There is no pressure to decide on the spot. Inspections are free.
+          </p>
+        </div>
+      </section>
+
+      <section className="section-padding bg-white">
+        <div className="container-custom max-w-3xl">
+          <h2 className="heading-2 mb-4">What clean-site practices means at your house</h2>
+          <p className="text-text-secondary">
+            Your yard, flower beds, and driveway matter to us. We tarp landscaping, protect what we can around the house, clean up every day, and use magnetic sweeps to pick up nails. At the end of the job we walk through the work with you.
+          </p>
+        </div>
+      </section>
+
+      <section className="section-padding bg-light-bg">
+        <div className="container-custom max-w-3xl">
+          <h2 className="heading-2 mb-4">Permits, warranty, and financing</h2>
+          <p className="text-text-secondary">
+            We handle the permit paperwork the city requires. Our installation work is covered by our lifetime workmanship warranty, and manufacturer warranties apply to the shingles and other products. See our <Link href="/warranty/" className="text-teamwork-green hover:underline">warranty page</Link>. If you would like to spread out the cost of a larger project, ask about <Link href="/financing/" className="text-teamwork-green hover:underline">financing</Link>.
+          </p>
+        </div>
+      </section>
+
+      <section className="section-padding bg-white">
+        <div className="container-custom max-w-3xl">
+          <h2 className="heading-2 mb-4">See our work</h2>
+          <p className="text-text-secondary">
+            Our <Link href="/gallery/" className="text-teamwork-green hover:underline">project gallery</Link> includes a roof project in Overland Park along with jobs from around the metro. The photos are from our own work.
+          </p>
+        </div>
+      </section>
+
+      <section className="section-padding bg-light-bg">
+        <div className="container-custom max-w-3xl">
+          <h2 className="heading-2 mb-4">Serving the neighborhoods around us</h2>
+          <p className="text-text-secondary">
+            We work throughout Overland Park, including Downtown and Old Overland Park, Nottingham by the Green, Nall Hills, Stanley, Cherokee Hills, Maple Crest, Wilshire by the Lake, Deer Creek, LionsGate, Red Fox, and Indian Creek. Next door, we also serve <Link href="/lenexa-ks/" className="text-teamwork-green hover:underline">Lenexa</Link>, <Link href="/leawood-ks/" className="text-teamwork-green hover:underline">Leawood</Link>, and <Link href="/olathe-ks/" className="text-teamwork-green hover:underline">Olathe</Link>. If we did not list your neighborhood, call us. We probably serve it.
+          </p>
+        </div>
+      </section>
+
+      <section className="section-padding bg-white">
+        <div className="container-custom max-w-3xl">
+          <h2 className="heading-2 mb-4">Licensed and local</h2>
+          <p className="text-text-secondary">
+            Teamwork Roofing Services LLC is a Kansas licensed roofing contractor, license #26-004886. Our office is at 8595 College Blvd, Suite 150-J, Overland Park, KS 66210, open Monday through Saturday, 8 a.m. to 6 p.m. Call or text <PhoneLink />.
+          </p>
+        </div>
+      </section>
+
+      <ServicesInCity city="Overland Park" />
+      <FaqList faqs={faqs} />
+      <GoogleReviews max={5} heading="What homeowners say on Google" />
       <section className="section-padding bg-light-bg">
         <div className="container-custom">
-          <h2 className="heading-2 mb-12 text-center">Overland Park Roofing FAQ</h2>
-
-          <div className="max-w-3xl mx-auto space-y-4">
-            {faqs.map((faq, index) => (
-              <div key={index} className="card">
-                <h4 className="font-semibold mb-2">{faq.q}</h4>
-                <p className="text-text-secondary text-sm">
-                  {faq.link ? (
-                    <>
-                      {faq.a.split(faq.link.text)[0]}
-                      <Link href={faq.link.href} className="text-teamwork-green hover:underline">
-                        {faq.link.text}
-                      </Link>
-                      {faq.a.split(faq.link.text)[1]}
-                    </>
-                  ) : (
-                    faq.a
-                  )}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center mt-8">
-            <Link href="/faq/" className="text-teamwork-green hover:underline">
-              View All FAQs →
-            </Link>
-          </div>
+          <PageCta title="Book an Overland Park inspection" primary="Book an Overland Park Roof Inspection" />
         </div>
       </section>
-
-      <CTABand title="Ready to Get Started in Overland Park?" subtitle="Book your same-week inspection or get a quick estimate today" />
     </>
   )
 }

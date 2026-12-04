@@ -265,7 +265,11 @@ export default function GalleryPage() {
                                 <div key={idx} className="relative aspect-[4/3] rounded-lg overflow-hidden bg-gray-100">
                                   <ResponsiveImage
                                     src={img}
-                                    alt={`Additional detail ${idx + 1}, ${project.city}`}
+                                    alt={project.id === 'olathe-002'
+                                      ? 'Hail impact marks and granule loss on asphalt shingles in Olathe'
+                                      : project.city === 'Overland Park'
+                                        ? 'Overland Park roof before replacement'
+                                        : `Roof detail in ${project.city}`}
                                   />
                                 </div>
                               ))}
@@ -275,7 +279,9 @@ export default function GalleryPage() {
                                 onClick={() => {
                                   setLightboxImages(project.additionalImages!.map((src, idx) => ({
                                     src,
-                                    alt: `Additional photo ${idx + 1} - ${project.city}`
+                                    alt: project.id === 'olathe-002'
+                                      ? 'Hail impact marks and granule loss on asphalt shingles in Olathe'
+                                      : `Roof detail in ${project.city}`
                                   })))
                                   setLightboxIndex(0)
                                 }}

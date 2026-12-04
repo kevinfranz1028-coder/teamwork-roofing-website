@@ -2,6 +2,7 @@ import Link from 'next/link'
 import PromiseStrip from '@/components/PromiseStrip'
 import CTABand from '@/components/CTABand'
 import BrandsWeInstall from '@/components/BrandsWeInstall'
+import { RouteSchema } from '@/components/SeoBlocks'
 import { withCanonical } from '@/lib/seo'
 
 export const metadata = withCanonical('/services/windows/', {
@@ -12,6 +13,11 @@ export const metadata = withCanonical('/services/windows/', {
 export default function WindowsPage() {
   return (
     <>
+      <RouteSchema
+        crumbs={[{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: 'Windows', path: '/services/windows/' }]}
+        serviceType="Window replacement"
+        pagePath="/services/windows/"
+      />
       <section className="section-padding bg-light-bg">
         <div className="container-custom">
           <div className="max-w-3xl">

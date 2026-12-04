@@ -10,7 +10,7 @@ export default function HomeHero() {
           {/* Text Content */}
           <div className="text-white">
             <h1 className="heading-1 mb-6">
-              Professional Roofing Services in Kansas City Metro
+              Roofing, Gutters, and Siding for Overland Park and the Kansas City Metro
             </h1>
             <p className="text-xl mb-8 text-green-50">
               Bonded contractor. Lifetime workmanship warranty. Same-week inspections.

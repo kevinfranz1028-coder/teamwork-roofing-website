@@ -1,3 +1,4 @@
+import { RouteSchema } from '@/components/SeoBlocks'
 import { withCanonical } from '@/lib/seo'
 
 export const metadata = withCanonical('/terms/', {
@@ -7,6 +8,8 @@ export const metadata = withCanonical('/terms/', {
 
 export default function TermsPage() {
   return (
+    <>
+      <RouteSchema crumbs={[{ name: 'Home', path: '/' }, { name: 'Terms of Service', path: '/terms/' }]} />
     <section className="section-padding bg-light-bg">
       <div className="container-custom max-w-4xl">
         <h1 className="heading-1 mb-8">Terms of Service</h1>
@@ -85,11 +88,12 @@ export default function TermsPage() {
             </p>
             <p className="mt-2">
               Teamwork Roofing Services LLC<br />
-              Phone: <a href="tel:9132779925" className="text-teamwork-green hover:underline">913-277-9925</a>
+              Phone: <a href="tel:+19132779925" className="text-teamwork-green hover:underline">(913) 277-9925</a>
             </p>
           </div>
         </div>
       </div>
     </section>
+    </>
   )
 }

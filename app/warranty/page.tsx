@@ -1,5 +1,6 @@
 import { FiShield, FiCheckCircle, FiX } from 'react-icons/fi'
 import CTABand from '@/components/CTABand'
+import { RouteSchema } from '@/components/SeoBlocks'
 import { withCanonical } from '@/lib/seo'
 
 export const metadata = withCanonical('/warranty/', {
@@ -10,6 +11,7 @@ export const metadata = withCanonical('/warranty/', {
 export default function WarrantyPage() {
   return (
     <>
+      <RouteSchema crumbs={[{ name: 'Home', path: '/' }, { name: 'Warranty', path: '/warranty/' }]} />
       <section className="section-padding bg-light-bg">
         <div className="container-custom">
           <div className="text-center mb-16 max-w-3xl mx-auto">

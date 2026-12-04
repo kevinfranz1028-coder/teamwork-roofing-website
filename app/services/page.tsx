@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { FiHome, FiDroplet, FiLayers, FiSquare, FiTool, FiRefreshCw } from 'react-icons/fi'
 import PromiseStrip from '@/components/PromiseStrip'
 import CTABand from '@/components/CTABand'
+import { RouteSchema } from '@/components/SeoBlocks'
 import { withCanonical } from '@/lib/seo'
 
 export const metadata = withCanonical('/services/', {
@@ -50,6 +51,7 @@ export default function ServicesPage() {
 
   return (
     <>
+      <RouteSchema crumbs={[{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }]} />
       <section className="section-padding bg-light-bg">
         <div className="container-custom">
           <div className="text-center mb-16">

@@ -1,10 +1,38 @@
-# Cloudflare Pages redirects
-# Consolidate booking pages to /inspect
-/book/ /inspect/ 301
+# Legacy city sub-pages. Pages Functions also redirect these.
+# Domain redirects are not supported in this file; www and http are handled in functions/_middleware.js.
+/overland-park-ks/roof-repair /overland-park-ks/ 301
+/overland-park-ks/roof-repair/ /overland-park-ks/ 301
+/overland-park-ks/emergency-roof-repair /overland-park-ks/ 301
+/overland-park-ks/emergency-roof-repair/ /overland-park-ks/ 301
+/overland-park-ks/roofing-contractor /overland-park-ks/ 301
+/overland-park-ks/roofing-contractor/ /overland-park-ks/ 301
+/overland-park-ks/roofing-companies /overland-park-ks/ 301
+/overland-park-ks/roofing-companies/ /overland-park-ks/ 301
+/overland-park-ks/roof-replacement /overland-park-ks/ 301
+/overland-park-ks/roof-replacement/ /overland-park-ks/ 301
+/leawood-ks/roof-repair /leawood-ks/ 301
+/leawood-ks/roof-repair/ /leawood-ks/ 301
+/leawood-ks/emergency-roof-repair /leawood-ks/ 301
+/leawood-ks/emergency-roof-repair/ /leawood-ks/ 301
+/leawood-ks/roofing-contractor /leawood-ks/ 301
+/leawood-ks/roofing-contractor/ /leawood-ks/ 301
+/leawood-ks/roofing-companies /leawood-ks/ 301
+/leawood-ks/roofing-companies/ /leawood-ks/ 301
+/leawood-ks/roof-replacement /leawood-ks/ 301
+/leawood-ks/roof-replacement/ /leawood-ks/ 301
+/lenexa-ks/roof-repair /lenexa-ks/ 301
+/lenexa-ks/roof-repair/ /lenexa-ks/ 301
+/lenexa-ks/emergency-roof-repair /lenexa-ks/ 301
+/lenexa-ks/emergency-roof-repair/ /lenexa-ks/ 301
+/lenexa-ks/roofing-contractor /lenexa-ks/ 301
+/lenexa-ks/roofing-contractor/ /lenexa-ks/ 301
+/lenexa-ks/roofing-companies /lenexa-ks/ 301
+/lenexa-ks/roofing-companies/ /lenexa-ks/ 301
+/lenexa-ks/roof-replacement /lenexa-ks/ 301
+/lenexa-ks/roof-replacement/ /lenexa-ks/ 301
 /book /inspect/ 301
-/estimate/ /inspect/ 301
+/book/ /inspect/ 301
 /estimate /inspect/ 301
-
-# Projects page redirected to Gallery
-/projects/ /gallery/ 301
+/estimate/ /inspect/ 301
 /projects /gallery/ 301
+/projects/ /gallery/ 301

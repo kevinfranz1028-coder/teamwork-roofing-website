@@ -75,6 +75,33 @@ test('x-forwarded-proto http redirects the apex host', () => {
   assert.equal(location(response), 'https://teamworkroofingkc.com/')
 })
 
+test('legacy city sub-pages redirect to the city hub', () => {
+  const response = canonicalHostRedirect(
+    request('https://teamworkroofingkc.com/leawood-ks/roofing-contractor/?utm=ad')
+  )
+  assert.equal(response.status, 301)
+  assert.equal(location(response), 'https://teamworkroofingkc.com/leawood-ks/?utm=ad')
+})
+
+test('www plus a legacy path resolves in one hop', () => {
+  const response = canonicalHostRedirect(
+    request('https://www.teamworkroofingkc.com/lenexa-ks/roof-replacement/')
+  )
+  assert.equal(response.status, 301)
+  assert.equal(location(response), 'https://teamworkroofingkc.com/lenexa-ks/')
+})
+
+test('old booking paths redirect to inspect and gallery', () => {
+  assert.equal(
+    location(canonicalHostRedirect(request('https://teamworkroofingkc.com/projects/'))),
+    'https://teamworkroofingkc.com/gallery/'
+  )
+  assert.equal(
+    location(canonicalHostRedirect(request('http://teamworkroofingkc.com/book'))),
+    'https://teamworkroofingkc.com/inspect/'
+  )
+})
+
 test('host header wins when it names www', () => {
   const response = canonicalHostRedirect(
     request('https://teamworkroofingkc.com/faq/', { host: 'www.teamworkroofingkc.com' })

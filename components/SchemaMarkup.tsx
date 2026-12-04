@@ -2,10 +2,11 @@ export default function SchemaMarkup() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': ['LocalBusiness', 'RoofingContractor'],
-    '@id': 'https://teamworkroofingkc.com',
+    '@id': 'https://teamworkroofingkc.com/#business',
     name: 'Teamwork Roofing Services LLC',
+    url: 'https://teamworkroofingkc.com/',
+    logo: 'https://teamworkroofingkc.com/teamwork-roofing-logo.png',
     image: 'https://teamworkroofingkc.com/teamwork-roofing-logo.png',
-    url: 'https://teamworkroofingkc.com',
     telephone: '+1-913-277-9925',
     priceRange: '$$',
     address: {
@@ -21,27 +22,20 @@ export default function SchemaMarkup() {
       latitude: 38.9822,
       longitude: -94.6708
     },
+    hasMap: 'https://www.google.com/maps/place/?q=place_id:ChIJR88Y8fLrwIcRVU9LzlHu7Qk',
+    sameAs: [
+      'https://www.facebook.com/TeamworkRoofingKC',
+      'https://www.google.com/maps/place/?q=place_id:ChIJR88Y8fLrwIcRVU9LzlHu7Qk'
+    ],
     areaServed: [
-      {
-        '@type': 'City',
-        name: 'Kansas City',
-        '@id': 'https://en.wikipedia.org/wiki/Kansas_City,_Missouri'
-      },
-      {
-        '@type': 'City',
-        name: 'Overland Park',
-        '@id': 'https://en.wikipedia.org/wiki/Overland_Park,_Kansas'
-      },
-      {
-        '@type': 'City',
-        name: 'Olathe',
-        '@id': 'https://en.wikipedia.org/wiki/Olathe,_Kansas'
-      },
-      {
-        '@type': 'City',
-        name: 'Lenexa',
-        '@id': 'https://en.wikipedia.org/wiki/Lenexa,_Kansas'
-      }
+      { '@type': 'City', name: 'Overland Park' },
+      { '@type': 'City', name: 'Olathe' },
+      { '@type': 'City', name: 'Lenexa' },
+      { '@type': 'City', name: 'Leawood' },
+      { '@type': 'City', name: 'Shawnee' },
+      { '@type': 'City', name: 'Kansas City, KS' },
+      { '@type': 'City', name: 'Kansas City, MO' },
+      { '@type': 'City', name: "Lee's Summit" }
     ],
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
