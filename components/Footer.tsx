@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { FiFacebook, FiInstagram, FiLinkedin } from 'react-icons/fi'
+import { FiInstagram, FiLinkedin } from 'react-icons/fi'
 import { SERVED_CITIES } from '@/lib/service-area'
 import { PHONE_DISPLAY, PHONE_TEL, REVIEW_URL } from '@/lib/schema'
 
@@ -40,8 +40,11 @@ export default function Footer() {
               </p>
             </div>
             <div className="mt-4 flex space-x-4">
-              <a href="#" className="text-steel hover:text-paper" aria-label="Facebook">
-                <FiFacebook className="h-5 w-5" />
+              <a href="https://www.facebook.com/TeamworkRoofingKC" target="_blank" rel="noopener" className="text-steel hover:text-paper" aria-label="Teamwork Roofing on Facebook">
+                <svg className="h-5 w-5" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
+                <span className="sr-only">Teamwork Roofing on Facebook</span>
               </a>
               <a href="#" className="text-steel hover:text-paper" aria-label="Instagram">
                 <FiInstagram className="h-5 w-5" />
